@@ -2,32 +2,31 @@
   id="home"
   class="hero-section d-flex align-items-center justify-content-center text-center"
 >
-  <app-aurora
-    [colorStops]="['#0e0e98', '#7cff67', '#06b2e6']"
-    [amplitude]="2.0"
-    [blend]="0.5"
-    [speed]="2.0"
-  ></app-aurora>
-
-  <div class="container position-relative z-1">
-    <h1 class="display-3 fw-bold mb-4 fade-in">
-      Bonjour, je suis
-      <span class="gradient-text">Jester</span>
+  <div class="hero-inner">
+    <h1 class="display-3 fw-bold mb-4 reveal-text">
+      Je conçois des
+      <span class="gradient-text typing"></span>
     </h1>
     <p class="projet-modern lead mb-4 fade-in-delay">
-      Développeur web passionné, découvrez mes projets et mes connaissances.
+      Solutions web élégantes, performantes et sur mesure.
     </p>
-    <a
-      href="/portfolio"
-      class="btn btn-glass btn-lg animate__animated animate__zoomIn animate__delay-2s"
-    >
-      Voir mes projets
-    </a>
+    <div>
+      <a
+        href="/portfolio"
+        class="btn btn-glass btn-lg animate__animated animate__zoomIn animate__delay-2s"
+      >
+        Voir mes projets
+      </a>
+      <a href="/contact" class="btn btn-outline-modern btn-lg animate__animated animate__zoomIn animate__delay-2s">
+        Contactez-moi
+      </a>
+    </div>
   </div>
-  <div class="hero-bg"></div>
+
+  <canvas id="heroCanvas"></canvas>
 </section>
 
-<section id="about" class="mention-modern container py-5">
+<section id="about" class="mention-modern container py-5" appReveal>
   <div class="row align-items-center g-5">
     <!-- Texte -->
     <div class="col-lg-6 fade-in">
@@ -66,7 +65,33 @@
   </div>
 </section>
 
-<section id="projects" class="featured-project container py-5">
+<section class="skills-section" appReveal>
+  <div class="skills-wrapper">
+    <div class="skills-track">
+
+      <div 
+        class="skill-item" 
+        *ngFor="let skill of skills"
+      >
+        <span class="iconify skill-icon"
+          [attr.data-icon]="skill.icon" [ariaLabel]="skill.name">
+        </span>
+      </div>
+
+      <div 
+        class="skill-item" 
+        *ngFor="let skill of skills"
+      >
+        <span class="iconify skill-icon"
+          [attr.data-icon]="skill.icon" [ariaLabel]="skill.name">
+        </span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="featured-project container py-5" appReveal>
   <div class="text-center mb-5 fade-in about-modern">
     <h2 class="gradient-text fw-bold">Mon dernier projet</h2>
     <p>Un aperçu de mon travail le plus récent. Explorez mes créations.</p>
@@ -100,7 +125,7 @@
 </section>
 
 <!-- SECTION TARIFS -->
-<section id="tarifs" class="pricing-section py-5">
+<section id="tarifs" class="pricing-section py-5" appReveal>
   <div class="container text-center">
     <h2 class="gradient-text fw-bold mb-5">Mes Formules</h2>
 

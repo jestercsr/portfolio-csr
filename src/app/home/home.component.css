@@ -4,6 +4,19 @@
   overflow: hidden;
   background: radial-gradient(circle at top center, #0e0e98, #0f051e 60%);
   color: white;
+  position: relative;
+  padding: 0;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  text-align: center;
+}
+#heroCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 .card-body li {
   display: flex;
@@ -13,7 +26,23 @@
 #icon {
   margin-right: 5px;;
 }
-
+.btn-outline-modern {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border-radius: 50px;
+  align-items: center;
+  transition: all 0.3s ease;
+  margin-left: 5px;
+  color: white;
+  background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+  &:hover {
+    @media (hover: hover) {
+      background-color: gainsboro;
+      color: black;
+    }
+  }
+}
+/* ANIMATION AURORA 
 .hero-section app-aurora {
   position: absolute;
   top: 0;
@@ -30,6 +59,7 @@
   opacity: 0.15;
   z-index: 0;
 }
+*/
 
 /* ===== ANIMATION DE PLUIE ===== */
 /*
@@ -114,6 +144,49 @@
 
 .bg-glass:hover {
   transform: translateY(-5px);
+}
+
+/* ===== SKILLS SECTION ===== */
+.skills-section {
+  padding: 4rem 0;
+  overflow: hidden;
+  position: relative;
+}
+.skills-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+.skills-track {
+  display: flex;
+  gap: 60px;
+  width: max-content;
+  animation: scroll 50s linear infinite;
+}
+.skills-section:hover .skills-track {
+  animation-play-state: paused;
+}
+.skill-item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.skill-icon {
+  width: 60px;
+  height: 60px;
+  transition: all 0.4s ease;
+  filter: saturate(100%) invert(65%) sepia(98%) saturate(400%) hue-rotate(180deg);
+}
+.skill-item:hover .skill-icon {
+  filter: none;
+}
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* ---- ABOUT SECTION MODERNE ---- */

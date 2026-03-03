@@ -5,13 +5,14 @@ import { Project } from '../_models/Project';
 import { NgbCarousel, NgbSlide } from '@ng-bootstrap/ng-bootstrap';
 import { NgFor } from '@angular/common';
 import { ThemeService } from '../_service/theme.service';
-import { AuroraComponent } from "../aurora/aurora.component";
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { bootstrapBriefcaseFill, bootstrapCheck2Circle, bootstrapFileEarmarkFill, bootstrapFloppy2Fill, bootstrapRocketTakeoff, bootstrapStopwatch } from '@ng-icons/bootstrap-icons';
+import { Subscription } from 'rxjs';
+import { RevealDirective } from '../reveal.directive';
 
 @Component({
   selector: 'app-home',
-  imports: [NgbCarousel, NgFor, NgbSlide, AuroraComponent, NgIcon],
+  imports: [NgbCarousel, NgFor, NgbSlide, NgIcon, RevealDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
   providers: [
@@ -25,8 +26,36 @@ import { bootstrapBriefcaseFill, bootstrapCheck2Circle, bootstrapFileEarmarkFill
     }),
   ],
 })
-export class HomeComponent implements OnInit { //, AfterViewInit, OnDestroy {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   featuredProjects = {} as Project;
+  private themeSub!: Subscription;
+  private particleColor = "rgba(255,255,255,0.6)";
+  private animationFrameId!: number;
+  skills = [
+    { name: "Angular", icon: 'material-icon-theme:angular' },
+    { name: "React", icon: 'material-icon-theme:react' },
+    { name: "Next.js", icon: 'devicon:nextjs' },
+    { name: "Node.js", icon: 'material-icon-theme:nodejs' },
+    { name: 'HTML', icon: 'devicon:html5' },
+    { name: "JavaScript", icon: 'material-icon-theme:javascript' },
+    { name: "TypeScript", icon: 'material-icon-theme:typescript' },
+    { name: 'CSS', icon: 'devicon:css' },
+    { name: 'Tailwind CSS', icon: 'devicon:tailwindcss' },
+    { name: 'Bootstrap', icon: 'devicon:bootstrap' },
+    { name: 'Git', icon: 'material-icon-theme:git' },
+    { name: 'Github', icon: 'devicon:github' },
+    { name: 'Docker', icon: 'material-icon-theme:docker' },
+    { name: 'Jenkins', icon: 'devicon:jenkins' },
+    { name: 'C++', icon: 'devicon:cplusplus' },
+    { name: 'Python', icon: 'material-icon-theme:python' },
+    { name: 'Java', icon: 'devicon:java' },
+    { name: 'Flutter', icon: 'devicon:flutter' },
+    { name: 'MySQL', icon: 'logos:mysql' },
+    { name: "PostgreSQL", icon: 'logos:postgresql' },
+    { name: "Prisma", icon: 'devicon:prisma' },
+    { name: "MongoDB", icon: 'devicon:mongodb' },
+    { name: 'Figma', icon: 'devicon:figma' },
+  ];
   //private raindrops: HTMLElement[] = [];
   //private observer!: IntersectionObserver;
   //private isVisible = true;
@@ -39,6 +68,92 @@ export class HomeComponent implements OnInit { //, AfterViewInit, OnDestroy {
     private el: ElementRef
   ) {
     this.titleService.setTitle('Accueil - Portfolio de Jester CESAR');
+  }
+  ngOnDestroy(): void {
+    if (this.animationFrameId) {
+      cancelAnimationFrame(this.animationFrameId);
+    }
+    if (this.themeSub) {
+      this.themeSub.unsubscribe();
+    }
+  }
+
+  ngAfterViewInit(): void {
+    this.themeSub = this.themeService.appliedTheme$.subscribe(theme => {
+      this.particleColor = theme === 'light'
+        ? "rgba(14, 14, 152, 0.6)"   // 🔵 bleu en light
+        : "rgba(255,255,255,0.6)";
+    });
+    this.startTyping();
+    this.initParticles();
+  }
+
+  startTyping() {
+    const words = ["interfaces élégantes", "applications web", "solutions modernes"];
+    const element = document.querySelector(".typing") as HTMLElement;
+    let wordIndex = 0, charIndex = 0, deleting = false;
+
+    const type = () => {
+      const current = words[wordIndex];
+      element.textContent = deleting ? current.substring(0, charIndex--) : current.substring(0, charIndex++);
+
+      if (!deleting && charIndex === current.length + 1) {
+        deleting = true;
+        setTimeout(type, 1200);
+        return;
+      }
+      if (deleting && charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+      }
+
+      setTimeout(type, deleting ? 60 : 90);
+    };
+
+    type();
+  }
+
+  initParticles() {
+    const canvas = document.getElementById("heroCanvas") as HTMLCanvasElement;
+    const ctx = canvas.getContext("2d")!;
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const particles: { x: number; y: number; vx: number; vy: number; size: number }[] = [];
+
+    for (let i = 0; i < 80; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        size: 1 + Math.random() * 2,
+      });
+    }
+
+    const animate = () => {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x > width) p.x = 0;
+        if (p.y > height) p.y = 0;
+
+        ctx.fillStyle = this.particleColor;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      this.animationFrameId = requestAnimationFrame(animate);
+    };
+
+    animate();
+
+    window.onresize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
   }
 
   DownloadFile() {

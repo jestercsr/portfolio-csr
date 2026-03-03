@@ -15,6 +15,22 @@
   border-radius: 25px;
   color: white;
 }
+/* ----- ANIMATIONS ----- */
+.reveal-text {
+  opacity: 0;
+  transform: translateY(25px);
+  animation: reveal 0.8s forwards;
+}
+
+.delay-1 { animation-delay: 0.5s; }
+.delay-2 { animation-delay: 1s; }
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 /* ----- THEMES GLOBALS ----- */
 body {
   background-color: #f8f9fa;
@@ -68,7 +84,7 @@ body.light-theme .contact-text {
 }
 body.light-theme .section-title {
   font-weight: 600;
-  color: #333;
+  color: #3e3d3d;
   font-size: 1.3rem;
   margin-bottom: 10px;
 }
@@ -85,7 +101,7 @@ body.light-theme .about-modern a {
   color: #9f9e9e;
 }
 body.light-theme .portfolio-section .templates-hero {
-  color: #333;
+  color: #3e3d3d;
 }
 body.light-theme .projet-modern {
   position: relative;
@@ -116,14 +132,14 @@ body.light-theme .cv-card {
   border: 1px solid rgba(255, 255, 255, 0.05);
   transition: all 0.4s ease;
   transform: translateY(0);
-  color: #333;
+  color: #3e3d3d;
 }
 body.light-theme .cv-card-content {
   color: #3e3d3d;
 }
 body.light-theme .footer {
   --footer-bg: #f9f9f9;
-  color: #333;
+  color: #3e3d3d;
   border-color: rgba(0, 0, 0, 0.1);
 }
 body.light-theme .contact-cta {
@@ -131,7 +147,7 @@ body.light-theme .contact-cta {
 }
 body.light-theme .contact-form .form-control {
   background: rgba(255, 255, 255, 0.752);
-  color: #333;
+  color: #3e3d3d;
 }
 body.light-theme .contact-form .btn-glass:hover {
   background: #ffffff;
@@ -139,21 +155,24 @@ body.light-theme .contact-form .btn-glass:hover {
 }
 body.light-theme .pricing-section {
   background: #ffffff;
-  color: #111;
+  color: #3e3d3d;
 }
 body.light-theme .bg-legales {
   background: radial-gradient(circle at top center, #06b2e6, #ffffff 80%);
-  color: #333;
+  color: #3e3d3d;
 }
 body.light-theme .bg-legales a {
   text-decoration: none;
-  color: #333;
+  color: #3e3d3d;
 }
 body.light-theme #hebergement a {
-  color: #333;
+  color: #3e3d3d;
 }
 body.light-theme .facture {
   background: #edecec;
+}
+body.light-theme .btn-outline-modern {
+  color: #3e3d3d;
 }
 
 /* DARK THEME */
@@ -273,6 +292,9 @@ body.dark-theme .table-invoice thead tr {
   background: #1d132e;
   border-bottom: 1px solid #ddd;
 }
+body.dark-theme .skill-logo {
+  filter: brightness(0) invert(1);
+}
 
 /* BUTTON */
 .btn-glass {
@@ -300,7 +322,7 @@ body.dark-theme .table-invoice thead tr {
 .tag-pill {
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.08);
-  color: #333;
+  color: #3e3d3d;
   font-size: 0.75rem;
   padding: 4px 10px;
   border-radius: 20px;
