@@ -1,0 +1,13 @@
+<section class="process" aria-labelledby="process-title">
+  <p class="kicker">Méthode</p>
+  <h2 id="process-title" class="title">Comment on travaille ensemble</h2>
+  <p class="lead">Six étapes, sans surprise : vous savez toujours où en est le projet et ce que cela coûte.</p>
+
+  <ol class="steps">
+    <li *ngFor="let s of steps; let i = index" class="step">
+      <span class="step-num" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
+      <h3>{{ s.titre }}</h3>
+      <p>{{ s.texte }}</p>
+    </li>
+  </ol>
+</section>

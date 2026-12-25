@@ -10,4 +10,8 @@ import { Formation } from '../_models/Formation';
 export class CvFormationsComponent {
 
   @Input() formation = {} as Formation
+
+  get obtained(): boolean {
+    return String(this.formation.obtenu).toLowerCase() === 'oui';
+  }
 }

@@ -1,301 +1,301 @@
-<div class="mentions-wrapper">
-  <div class="container my-5">
-    <div class="row g-4">
-      <!-- TOC -->
-      <aside class="col-lg-3 d-none d-lg-block">
-        <div class="card sticky-top" style="top: 100px">
-          <div class="bg-card">
-            <h5 class="card-title mb-3">Table des matières</h5>
-            <ul class="bg-card-body mb-0">
-              <li
-                *ngFor="
-                  let id of [
-                    'identite',
-                    'coordonnees',
-                    'immatriculation',
-                    'activite',
-                    'publication',
-                    'hebergement',
-                    'propriete',
-                    'conditions',
-                    'donnees',
-                    'litiges',
-                    'contact'
-                  ]
-                "
-              >
-                <button
-                  class="btn w-100 text-start py-1"
-                  [class.gradient-text]="activeSection === id"
-                  [class.mention-modern]="activeSection != id"
-                  (click)="scrollToSection(id)"
-                >
-                  {{ getLabel(id) }}
-                </button>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Main content -->
-      <main class="col-lg-9 mt-5" id="print-area">
-        <div class="card p-4">
-          <div class="d-flex justify-content-between align-items-start mb-4">
-            <div>
-              <h1 class="h3 mb-1">Mentions Légales</h1>
-              <p class="about-modern">Dernière mise à jour : 3 novembre 2025</p>
-            </div>
-            <div class="d-flex gap-2">
-              <button class="btn btn-sm" (click)="printPage()" title="Imprimer">
-                <ng-icon name="bootstrapPrinterFill"></ng-icon>
-              </button>
-            </div>
-          </div>
-
-          <!-- Status alerts -->
-          <div *ngIf="successMessage" class="alert alert-success">
-            {{ successMessage }}
-          </div>
-          <div *ngIf="errorMessage && !isSending" class="alert alert-danger">
-            {{ errorMessage }}
-          </div>
-
-          <!-- CONTENT SECTIONS -->
-          <section id="identite" class="mb-5">
-            <h2>Identité de l'entreprise</h2>
-            <p>
-              Le site Portfolio de Jester CESAR est édité par la société de
-              Monsieur Jester CESAR, dont le siège social est situé au 10 Rue de
-              Varennes à GOUSSAINVILLE 95190, France.
-            </p>
-          </section>
-
-          <section id="coordonnees" class="mb-5">
-            <h2>Coordonnées</h2>
-            <div class="bg-legales p-3 rounded mb-3">
-              <h5>Siège social</h5>
-              <p class="mb-0">10 Rue de Varennes 95190 GOUSSAINVILLE, France</p>
-              <p class="mb-0">
-                Email:
-                <a href="mailto:jester.csr@gmail.com"
-                  >jester.csr&#64;gmail.com</a
-                >
-              </p>
-            </div>
-            <p>
-              Pour toute question relative à vos commandes ou à nos services,
-              nous vous invitons à contacter notre service client par email.
-              Nous nous efforçons de répondre à toutes les demandes dans un
-              délai de 24 heures ouvrées.
-            </p>
-          </section>
-
-          <section id="immatriculation" class="mb-5">
-            <h2>Numéros d'immatriculation</h2>
-            <p>
-              La société de Monsieur Jester CESAR est une entreprise
-              immatriculée au Registre National des Entreprises (RNE). Ce
-              registre liste les entreprises de France. Il est tenu par l’INPI
-              sous le numéro 992 596 338, inscrite le 13/10/2025.
-            </p>
-            <div class="bg-legales p-3 rounded">
-              <ul class="mb-0">
-                <li><strong>SIREN :</strong> 992 596 338</li>
-                <li><strong>SIRET (siège) :</strong> 992 596 338 00010</li>
-                <li><strong>Forme juridique :</strong> Profession libérale</li>
-                <li>
-                  <strong>Activités (NAF08) :</strong> Programmation
-                  informatique (6201Z)
-                </li>
-                <li><strong>TVA :</strong> FR91992596338</li>
-              </ul>
-            </div>
-          </section>
-
-          <section id="activite" class="mb-5">
-            <h2>Activités (NAF08)</h2>
-            <p>
-              L'activité principale est la programmation informatique de nature
-              libérale non réglementée.
-            </p>
-          </section>
-
-          <section id="publication" class="mb-5">
-            <h2>Direction de publication</h2>
-            <p>
-              Le directeur de la publication du site Portfolio de Jester CESAR
-              est Monsieur Jester CESAR, développeur web free-lance.
-            </p>
-          </section>
-
-          <section id="hebergement" class="mb-5">
-            <h2>Hébergement du site</h2>
-            <p>
-              Le site Portfolio de Jester CESAR est hébergé par Vercel, 222 Bd
-              Gustave Flaubert, 63000 Clermont-Ferrand. A l'adresse suivante:
-              <a
-                href="https://portfolio-jester-cesar.vercel.app"
-                target="_blank"
-                >portfolio-jester-cesar.vercel.app</a
-              >
-            </p>
-          </section>
-
-          <section id="propriete" class="mb-5">
-            <h2>Propriété intellectuelle</h2>
-            <p>
-              L'ensemble des éléments constituant le site est protégé par le
-              droit d'auteur et la propriété intellectuelle.
-            </p>
-          </section>
-
-          <section id="conditions" class="mb-5">
-            <h2>Conditions d'utilisation</h2>
-            <p>
-              L'utilisation du site Portfolio de Jester CESAR est soumise aux
-              présentes conditions d'utilisation.
-            </p>
-          </section>
-
-          <section id="donnees" class="mb-5">
-            <h2>Protection des données personnelles</h2>
-            <p>
-              Portfolio de Jester CESAR accorde une importance particulière à la
-              protection de vos données personnelles.
-            </p>
-            <div class="bg-legales p-3 rounded">
-              <h6>Contact DPO</h6>
-              <p class="mb-0">
-                <strong>Jester CESAR</strong> - jester.csr&#64;gmail.com
-              </p>
-            </div>
-          </section>
-
-          <section id="litiges" class="mb-5">
-            <h2>Litiges et droit applicable</h2>
-            <p>
-              Les présentes mentions légales sont soumises au droit français.
-            </p>
-          </section>
-
-          <!-- CONTACT SECTION -->
-          <section id="contact" class="mb-5">
-            <h2>Contact</h2>
-            <p>Pour toute question, utilisez le formulaire ci-dessous :</p>
-
-            <form (submit)="onSubmit($event)" class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label">Nom complet *</label>
-                <input
-                  type="text"
-                  class="form-control"
-                  [(ngModel)]="name"
-                  name="name"
-                  required
-                />
-              </div>
-
-              <div class="col-md-6">
-                <label class="form-label">Email *</label>
-                <input
-                  type="email"
-                  class="form-control"
-                  [(ngModel)]="email"
-                  name="email"
-                  required
-                />
-              </div>
-
-              <div class="col-12">
-                <label class="form-label">Sujet *</label>
-                <select
-                  class="form-select"
-                  [(ngModel)]="subject"
-                  name="subject"
-                  required
-                >
-                  <option value="">Sélectionnez un sujet</option>
-                  <option value="legal_question">Question juridique</option>
-                  <option value="intellectual_property">
-                    Propriété intellectuelle
-                  </option>
-                  <option value="data_protection">
-                    Protection des données
-                  </option>
-                  <option value="terms_conditions">
-                    Conditions d'utilisation
-                  </option>
-                  <option value="content_report">Signalement de contenu</option>
-                  <option value="other">Autre question</option>
-                </select>
-              </div>
-
-              <div class="col-12">
-                <label class="form-label">Message *</label>
-                <textarea
-                  class="form-control"
-                  rows="6"
-                  maxlength="500"
-                  [(ngModel)]="message"
-                  (input)="handleMessageInput($event)"
-                  name="message"
-                  required
-                ></textarea>
-                <div class="form-text text-end">
-                  {{ charCount }}/500 caractères
-                </div>
-              </div>
-
-              <div class="col-12 d-flex align-items-start">
-                <div class="form-check">
-                  <input
-                    class="form-check-input"
-                    type="checkbox"
-                    id="consent"
-                    name="consent"
-                    required
-                  />
-                </div>
-                <label class="form-check-label ms-2">
-                  J'accepte que mes données soient traitées conformément à la
-                  politique de confidentialité.
-                </label>
-              </div>
-
-              <div class="col-12">
-                <button
-                  class="btn btn-glass"
-                  type="submit"
-                  [disabled]="isSending"
-                >
-                  <span *ngIf="!isSending">Envoyer ma demande</span>
-                  <span *ngIf="isSending">Envoi en cours...</span>
-                </button>
-              </div>
-            </form>
-          </section>
-
-          <div
-            class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center"
-          >
-            <small class="about-modern"
-              >Document mis à jour le 3 novembre 2025</small
-            >
-            <button class="btn btn-link" (click)="scrollToTop()">
-              Retour en haut
-            </button>
-          </div>
-        </div>
-      </main>
+<div class="legal-page">
+  <header class="page-head" #pageHead>
+    <div class="page-wrap head-inner">
+      <div>
+        <span class="eyebrow">Informations légales</span>
+        <h1>Mentions légales</h1>
+        <p class="updated">Dernière mise à jour : {{ lastUpdate }}</p>
+      </div>
+      <button type="button" class="btn btn-outline-modern" (click)="printPage()">
+        <ng-icon name="bootstrapPrinterFill" aria-hidden="true"></ng-icon>
+        Imprimer
+      </button>
     </div>
+  </header>
+
+  <div class="page-wrap legal-layout">
+    <nav class="toc" aria-label="Table des matières">
+      <p class="toc-title">Sur cette page</p>
+      <ul>
+        <li *ngFor="let section of sections">
+          <button
+            type="button"
+            class="toc-link"
+            [class.active]="activeSection === section.id"
+            [attr.aria-current]="activeSection === section.id ? 'true' : null"
+            (click)="scrollToSection(section.id)"
+          >
+            {{ section.label }}
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <main id="print-area" class="doc">
+      <section id="identite" class="doc-section">
+        <h2>Identité de l'entreprise</h2>
+        <p>
+          Le site Portfolio de Jester CESAR est édité par la société de
+          Monsieur Jester CESAR, dont le siège social est situé au 10 Rue de
+          Varennes à GOUSSAINVILLE 95190, France.
+        </p>
+      </section>
+
+      <section id="coordonnees" class="doc-section">
+        <h2>Coordonnées</h2>
+        <dl class="data">
+          <div>
+            <dt>Siège social</dt>
+            <dd>10 Rue de Varennes 95190 GOUSSAINVILLE, France</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a href="mailto:jester.csr@gmail.com">jester.csr&#64;gmail.com</a>
+            </dd>
+          </div>
+        </dl>
+        <p>
+          Pour toute question relative à vos commandes ou à nos services, nous
+          vous invitons à contacter notre service client par email. Nous nous
+          efforçons de répondre à toutes les demandes dans un délai de 24 heures
+          ouvrées.
+        </p>
+      </section>
+
+      <section id="immatriculation" class="doc-section">
+        <h2>Numéros d'immatriculation</h2>
+        <p>
+          La société de Monsieur Jester CESAR est une entreprise immatriculée au
+          Registre National des Entreprises (RNE). Ce registre liste les
+          entreprises de France. Il est tenu par l’INPI sous le numéro 992 596
+          338, inscrite le 13/10/2025.
+        </p>
+        <dl class="data">
+          <div>
+            <dt>SIREN</dt>
+            <dd>992 596 338</dd>
+          </div>
+          <div>
+            <dt>SIRET (siège)</dt>
+            <dd>992 596 338 00010</dd>
+          </div>
+          <div>
+            <dt>Forme juridique</dt>
+            <dd>Profession libérale</dd>
+          </div>
+          <div>
+            <dt>Activités (NAF08)</dt>
+            <dd>Programmation informatique (6201Z)</dd>
+          </div>
+          <div>
+            <dt>TVA</dt>
+            <dd>FR91992596338</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="activite" class="doc-section">
+        <h2>Activités (NAF08)</h2>
+        <p>
+          L'activité principale est la programmation informatique de nature
+          libérale non réglementée.
+        </p>
+      </section>
+
+      <section id="publication" class="doc-section">
+        <h2>Direction de publication</h2>
+        <p>
+          Le directeur de la publication du site Portfolio de Jester CESAR est
+          Monsieur Jester CESAR, développeur web free-lance.
+        </p>
+      </section>
+
+      <section id="hebergement" class="doc-section">
+        <h2>Hébergement du site</h2>
+        <p>
+          Le site Portfolio de Jester CESAR est hébergé par Vercel, 222 Bd
+          Gustave Flaubert, 63000 Clermont-Ferrand. À l'adresse suivante :
+          <a
+            href="https://portfolio-jester-cesar.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            >portfolio-jester-cesar.vercel.app</a
+          >
+        </p>
+      </section>
+
+      <section id="propriete" class="doc-section">
+        <h2>Propriété intellectuelle</h2>
+        <p>
+          L'ensemble des éléments constituant le site est protégé par le droit
+          d'auteur et la propriété intellectuelle.
+        </p>
+      </section>
+
+      <section id="conditions" class="doc-section">
+        <h2>Conditions d'utilisation</h2>
+        <p>
+          L'utilisation du site Portfolio de Jester CESAR est soumise aux
+          présentes conditions d'utilisation.
+        </p>
+      </section>
+
+      <section id="donnees" class="doc-section">
+        <h2>Protection des données personnelles</h2>
+        <p>
+          Portfolio de Jester CESAR accorde une importance particulière à la
+          protection de vos données personnelles.
+          Voir notre politique de confidentialité pour plus d'informations sur la collecte, l'utilisation et la protection de vos données : <a href="/confidentialite">Politique de confidentialité</a>.
+        </p>
+        <dl class="data">
+          <div>
+            <dt>Contact DPO</dt>
+            <dd>Jester CESAR - jester.csr&#64;gmail.com</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="litiges" class="doc-section">
+        <h2>Litiges et droit applicable</h2>
+        <p>Les présentes mentions légales sont soumises au droit français.</p>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="doc-section form-section">
+        <h2>Contact</h2>
+        <p>Pour toute question, utilisez le formulaire ci-dessous.</p>
+
+        <form class="legal-form" (ngSubmit)="onSubmit()">
+          <div class="field">
+            <label for="lf-name">Nom complet <span class="req">*</span></label>
+            <input
+              id="lf-name"
+              type="text"
+              name="name"
+              [(ngModel)]="name"
+              autocomplete="name"
+              [attr.aria-invalid]="submitted && !name.trim() ? 'true' : null"
+            />
+            <small class="error" *ngIf="submitted && !name.trim()">
+              Le nom est requis
+            </small>
+          </div>
+
+          <div class="field">
+            <label for="lf-email">Email <span class="req">*</span></label>
+            <input
+              id="lf-email"
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              autocomplete="email"
+              [attr.aria-invalid]="submitted && !isValidEmail(email) ? 'true' : null"
+            />
+            <small class="error" *ngIf="submitted && !email.trim()">
+              L'email est requis
+            </small>
+            <small
+              class="error"
+              *ngIf="submitted && email.trim() && !isValidEmail(email)"
+            >
+              Email invalide
+            </small>
+          </div>
+
+          <div class="field full">
+            <label for="lf-subject">Sujet <span class="req">*</span></label>
+            <select
+              id="lf-subject"
+              name="subject"
+              [(ngModel)]="subject"
+              [attr.aria-invalid]="submitted && !subject ? 'true' : null"
+            >
+              <option value="">Sélectionnez un sujet</option>
+              <option value="legal_question">Question juridique</option>
+              <option value="intellectual_property">
+                Propriété intellectuelle
+              </option>
+              <option value="data_protection">Protection des données</option>
+              <option value="terms_conditions">Conditions d'utilisation</option>
+              <option value="content_report">Signalement de contenu</option>
+              <option value="other">Autre question</option>
+            </select>
+            <small class="error" *ngIf="submitted && !subject">
+              Choisissez un sujet
+            </small>
+          </div>
+
+          <div class="field full">
+            <label for="lf-message">Message <span class="req">*</span></label>
+            <textarea
+              id="lf-message"
+              name="message"
+              rows="6"
+              [attr.maxlength]="maxLength"
+              [(ngModel)]="message"
+              [attr.aria-invalid]="submitted && !message.trim() ? 'true' : null"
+            ></textarea>
+            <div class="field-foot">
+              <small class="error" *ngIf="submitted && !message.trim()">
+                Le message est requis
+              </small>
+              <small class="counter">{{ charCount }}/{{ maxLength }} caractères</small>
+            </div>
+          </div>
+
+          <div class="field full consent">
+            <div class="check">
+              <input
+                id="consent"
+                type="checkbox"
+                name="consent"
+                [(ngModel)]="consent"
+              />
+              <label for="consent">
+                J'accepte que mes données soient traitées conformément à la
+                politique de confidentialité.
+              </label>
+            </div>
+            <small class="error" *ngIf="submitted && !consent">
+              Votre accord est nécessaire pour envoyer la demande
+            </small>
+          </div>
+
+          <div class="full actions">
+            <button type="submit" class="submit-btn" [disabled]="isSending">
+              <span *ngIf="!isSending">Envoyer ma demande</span>
+              <span *ngIf="isSending">Envoi en cours...</span>
+            </button>
+
+            <!-- Les messages de statut sont au même endroit que le bouton d'envoi -->
+            <p *ngIf="successMessage" class="status ok" role="status">
+              {{ successMessage }}
+            </p>
+            <p *ngIf="errorMessage && !isSending" class="status ko" role="alert">
+              {{ errorMessage }}
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <div class="doc-foot">
+        <small>Document mis à jour le {{ lastUpdate }}</small>
+        <button type="button" class="link-btn" (click)="scrollToTop()">
+          Retour en haut
+        </button>
+      </div>
+    </main>
   </div>
 
-  <!-- floating back-to-top for mobile -->
-  <button class="btn-glass back" (click)="scrollToTop()">
-    <ng-icon
-      name="bootstrapArrowUpShort"
-      style="font-size: 40px; align-items: center"
-    ></ng-icon>
+  <button
+    type="button"
+    class="back-to-top"
+    [class.visible]="showBackToTop"
+    [attr.tabindex]="showBackToTop ? 0 : -1"
+    aria-label="Retour en haut de la page"
+    (click)="scrollToTop()"
+  >
+    <ng-icon name="bootstrapArrowUpShort" aria-hidden="true"></ng-icon>
   </button>
 </div>

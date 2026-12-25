@@ -1,29 +1,15 @@
-import { Component } from '@angular/core';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import {
-  bootstrapTelephoneFill,
-  bootstrapInboxFill,
-  bootstrapPinAngleFill,
-  bootstrapRocketTakeoff,
-} from '@ng-icons/bootstrap-icons';
+import { Component, inject } from '@angular/core';
 import { ContactService } from '../_service/contact.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ConsentService } from '../_service/consent.service';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [NgIcon, FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css',
-  providers: [
-    provideIcons({
-      bootstrapTelephoneFill,
-      bootstrapInboxFill,
-      bootstrapPinAngleFill,
-      bootstrapRocketTakeoff
-    }),
-  ],
 })
 export class FooterComponent {
   currentYear = new Date().getFullYear();
@@ -33,6 +19,7 @@ export class FooterComponent {
   isSending = false;
   successMessage = '';
   errorMessage = '';
+  consent = inject(ConsentService);
 
   constructor(private contactService: ContactService) {}
 

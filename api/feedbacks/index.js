@@ -1,4 +1,5 @@
 import { MongoClient, ObjectId } from 'mongodb';
+import jwt from 'jsonwebtoken';
 
 let mongoClient = null;
 let db = null;
@@ -22,12 +23,39 @@ async function connectToDatabase() {
   return db;
 }
 
-function verifyAuth(req) {
+// Vérifie réellement le JWT, l'existence du compte, la validité après changement de mot de passe
+// et (si ADMIN_EMAIL est défini) que le compte est bien celui de l'administrateur.
+async function verifyAuth(req) {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return false;
   }
-  return !!authHeader;
+
+  let decoded;
+  try {
+    decoded = jwt.verify(authHeader.slice(7), process.env.JWT_SECRET || 'your-secret-key');
+  } catch {
+    return false;
+  }
+
+  try {
+    const database = await connectToDatabase();
+    const user = await database.collection('users').findOne({ _id: new ObjectId(decoded.userId) });
+    if (!user) return false;
+
+    if (user.passwordChangedAt && decoded.iat < Math.floor(new Date(user.passwordChangedAt).getTime() / 1000)) {
+      return false;
+    }
+
+    const adminEmail = process.env.ADMIN_EMAIL;
+    if (adminEmail && String(user.email).toLowerCase() !== adminEmail.trim().toLowerCase()) {
+      return false;
+    }
+
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function getClientIp(req) {
@@ -100,7 +128,7 @@ async function createFeedback(req, res) {
 // GET /api/feedbacks - Lister les feedbacks (AUTHENTIFIÉ)
 async function getFeedbacks(req, res) {
   try {
-    if (!verifyAuth(req)) {
+    if (!(await verifyAuth(req))) {
       return res.status(401).json({ error: 'Non authentifié' });
     }
 
@@ -157,7 +185,7 @@ async function getFeedbacks(req, res) {
 // GET /api/feedbacks/:id - Récupérer un feedback (AUTHENTIFIÉ)
 async function getFeedbackById(req, res) {
   try {
-    if (!verifyAuth(req)) {
+    if (!(await verifyAuth(req))) {
       return res.status(401).json({ error: 'Non authentifié' });
     }
 
@@ -197,7 +225,7 @@ async function getFeedbackById(req, res) {
 // PATCH /api/feedbacks/:id - Mettre à jour un feedback (AUTHENTIFIÉ)
 async function updateFeedback(req, res) {
   try {
-    if (!verifyAuth(req)) {
+    if (!(await verifyAuth(req))) {
       return res.status(401).json({ error: 'Non authentifié' });
     }
 
@@ -247,7 +275,7 @@ async function updateFeedback(req, res) {
 // DELETE /api/feedbacks/:id - Supprimer un feedback (AUTHENTIFIÉ)
 async function deleteFeedback(req, res) {
   try {
-    if (!verifyAuth(req)) {
+    if (!(await verifyAuth(req))) {
       return res.status(401).json({ error: 'Non authentifié' });
     }
 
@@ -280,7 +308,7 @@ async function deleteFeedback(req, res) {
 // GET /api/feedbacks/stats - Statistiques (AUTHENTIFIÉ)
 async function getStats(req, res) {
   try {
-    if (!verifyAuth(req)) {
+    if (!(await verifyAuth(req))) {
       return res.status(401).json({ error: 'Non authentifié' });
     }
 

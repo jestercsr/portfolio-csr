@@ -1,14 +1,81 @@
 <div class="container my-5">
-  <section class="templates-hero text-center py-5">
-    <div class="container position-relative z-1">
-      <h1 class="fw-bold gradient-text mb-3 fade-in">Contact</h1>
-      <app-virtual-card />
+  <header class="head">
+    <div class="page-wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Parlons de votre projet.</h1>
+      <p class="lead">
+        Une idée, un besoin ou une collaboration à proposer ? Écrivez-moi
+        directement, ou retrouvez tous mes liens avec la carte de visite.
+      </p>
+      <p class="availability">
+        <span class="dot" aria-hidden="true"></span>
+        Disponible pour de nouvelles missions
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="channels-title">
+    <div class="page-wrap channels-grid">
+      <div>
+        <h2 id="channels-title" class="col-title">Coordonnées</h2>
+        <ul class="channel-list">
+          <li>
+            <a class="channel" href="mailto:jester.csr@gmail.com">
+              <span class="ch-label">Email</span>
+              <span class="ch-value">jester.csr&#64;gmail.com</span>
+              <span class="ch-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="channel" href="tel:0604523270">
+              <span class="ch-label">Téléphone</span>
+              <span class="ch-value">06 04 52 32 70</span>
+              <span class="ch-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="channel"
+              href="https://www.linkedin.com/in/jester-cesar-705201284"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="ch-label">LinkedIn</span>
+              <span class="ch-value">Jester Cesar</span>
+              <span class="ch-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="channel"
+              href="https://github.com/jestercsr"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="ch-label">GitHub</span>
+              <span class="ch-value">github.com/jestercsr</span>
+              <span class="ch-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <div class="channel">
+              <span class="ch-label">Localisation</span>
+              <span class="ch-value">Goussainville, 95190 France</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+ 
+      <div>
+        <h2 class="col-title">Carte de visite</h2>
+        <app-virtual-card />
+      </div>
     </div>
   </section>
 
-  <section class="templates-hero text-center py-5">
-    <div class="container position-relative z-1">
-      <app-feedback></app-feedback>
+  <section class="section">
+    <div class="page-wrap">
+      <app-feedback />
     </div>
   </section>
 </div>

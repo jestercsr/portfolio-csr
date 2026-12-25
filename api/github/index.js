@@ -1,37 +1,44 @@
+const OWNER = process.env.GITHUB_OWNER || 'jestercsr';
+const NAME_RE = /^[A-Za-z0-9._-]+$/;
+
 export default async function handler(req, res) {
+  if (req.method !== 'GET') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
   const { owner, repo, path } = req.query;
 
   if (!owner || !repo) {
     return res.status(400).json({ error: 'owner and repo are required' });
   }
 
+  if (owner !== OWNER || !NAME_RE.test(repo)) {
+    return res.status(403).json({ error: 'Dépôt non autorisé' });
+  }
+
+  if (path && (path.includes('..') || path.startsWith('/'))) {
+    return res.status(400).json({ error: 'Chemin invalide' });
+  }
+
   const headers = {
-    Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-    Accept: 'application/vnd.github+json'
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'portfolio-jester-cesar',
+    ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {})
   };
 
   try {
-    // 📁 Récupérer l'arborescence
-    if (!path) {
-      const treeRes = await fetch(
-        `https://api.github.com/repos/${owner}/${repo}/git/trees/main?recursive=1`,
-        { headers }
-      );
+    // HEAD = branche par défaut (main ou master)
+    const url = path
+      ? `https://api.github.com/repos/${owner}/${repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`
+      : `https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`;
 
-      const tree = await treeRes.json();
-      return res.status(treeRes.status).json(tree);
-    }
+    const response = await fetch(url, { headers });
+    const data = await response.json();
 
-    // 📄 Récupérer un fichier
-    const fileRes = await fetch(
-      `https://api.github.com/repos/${owner}/${repo}/contents/${path}`,
-      { headers }
-    );
-
-    const file = await fileRes.json();
-    return res.status(fileRes.status).json(file);
-
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+    return res.status(response.status).json(data);
   } catch (err) {
-    return res.status(500).json({ error: 'GitHub proxy failed', details: err });
+    console.error('GitHub proxy failed:', err);
+    return res.status(500).json({ error: 'GitHub proxy failed' });
   }
 }

@@ -4,6 +4,13 @@
   border: 1px solid #e5e7eb;
   padding: 40px !important;
   border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 842px;
+}
+
+.invoice-notes {
+  flex: none;
 }
 
 /* Titres */
@@ -19,12 +26,17 @@
   margin: 15px 0;
 }
 
-/* Facture number stripe style */
-.facture {
-  border: 1px solid #e5e7eb;
-  padding: 8px 12px;
-  border-radius: 10px;
-  font-size: 15px;
+.invoice-preview img {
+  max-width: 80px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 5px;
 }
 
 /* Table style premium */
@@ -66,13 +78,58 @@
   box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
 }
 
+/* ---- Options du devis (pages / tickets / promo) ---- */
+.modern-modal .form-select,
+.modern-modal .form-control {
+  border-radius: 10px;
+}
+ 
+.modern-modal .btn-outline-secondary.btn-sm {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  &:hover {
+    color: #f0f0f0;
+  }
+}
+
+.col-edit {
+  flex: 0 0 auto;
+  width: 41.66666667%;
+}
+
+.col-apercu {
+  flex: 0 0 auto;
+  width: 58.33333333%;
+}
+
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
   .invoice-preview {
     padding: 20px !important;
+    min-height: auto;
   }
 
   .table-invoice.table-sm {
+    width: 100%;
+  }
+  .col-edit,
+  .col-apercu {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .modern-modal .d-flex.gap-2.mt-3 {
+    flex-direction: column;
+  }
+  .modern-modal .d-flex.gap-2.mt-3 .btn {
     width: 100%;
   }
 }

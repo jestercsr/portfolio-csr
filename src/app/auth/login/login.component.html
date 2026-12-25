@@ -1,36 +1,38 @@
-<div class="auth-container">
-  <div class="auth-card">
-    <div class="text-center mb-5">
-      <h1 class="gradient-text fw-bold mb-3">Se connecter</h1>
-      <p class="projet-modern">Accédez au dashboard</p>
-    </div>
+<main class="auth-page">
+  <header class="auth-intro">
+    <p class="auth-kicker">Espace privé</p>
+    <h1 class="auth-title">Retour au <em>dashboard</em>.</h1>
+    <p class="auth-lead">Connectez-vous pour consulter et traiter les retours laissés par les visiteurs du portfolio.</p>
+  </header>
 
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
-      <!-- Email -->
-      <div class="form-group"> 
+  <section class="auth-panel" aria-labelledby="login-title">
+    <h2 id="login-title">Se connecter</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+      <div class="form-group">
         <label for="email">Email</label>
         <input
           id="email"
           type="email"
           formControlName="email"
-          placeholder="vous@exemple.com"
+          autocomplete="email"
+          placeholder="vous&#64;exemple.com"
           class="form-input"
           [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
-        <small class="error-text" *ngIf="getEmailError()">
-          {{ getEmailError() }}
-        </small>
+        <small class="error-text" *ngIf="getEmailError()">{{ getEmailError() }}</small>
       </div>
 
-      <!-- Password -->
       <div class="form-group">
-        <div class="password-header">
+        <div class="label-row">
           <label for="password">Mot de passe</label>
+          <button type="button" class="link-small" (click)="goToForgotPassword()">Mot de passe oublié ?</button>
         </div>
         <div class="password-input-wrapper">
           <input
             id="password"
             [type]="showPassword ? 'text' : 'password'"
             formControlName="password"
+            autocomplete="current-password"
             placeholder="••••••••"
             class="form-input"
             [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
@@ -38,42 +40,28 @@
             type="button"
             class="toggle-password"
             (click)="showPassword = !showPassword"
-            aria-label="Afficher le mot de passe">
+            [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
             @if (showPassword) {
-                <ng-icon name="bootstrapEyeSlashFill" size="20"></ng-icon>
+              <ng-icon name="bootstrapEyeSlashFill" size="18"></ng-icon>
             } @else {
-                <ng-icon name="bootstrapEyeFill" size="20"></ng-icon>
+              <ng-icon name="bootstrapEyeFill" size="18"></ng-icon>
             }
           </button>
         </div>
-        <small class="error-text" *ngIf="getPasswordError()">
-          {{ getPasswordError() }}
-        </small>
+        <small class="error-text" *ngIf="getPasswordError()">{{ getPasswordError() }}</small>
       </div>
 
-      <!-- Error message -->
-      <div *ngIf="errorMessage" class="error-banner">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="12" y1="8" x2="12" y2="12"/>
-          <line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
-        {{ errorMessage }}
-      </div>
+      <div *ngIf="successMessage" class="success-banner" role="status">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="error-banner" role="alert">{{ errorMessage }}</div>
 
-      <!-- Submit button -->
-      <button
-        type="submit"
-        [disabled]="loginForm.invalid || isLoading"
-        class="submit-button">
+      <button type="submit" [disabled]="loginForm.invalid || isLoading" class="submit-button">
         <span *ngIf="!isLoading">Se connecter</span>
-        <span *ngIf="isLoading">Connexion en cours...</span>
+        <span *ngIf="isLoading">Connexion en cours…</span>
       </button>
     </form>
 
-    <!-- Sign up link -->
     <div class="auth-footer">
-      <p>Pas de compte? <button class="link-button" (click)="goToSignup()">Retour à l'accueil</button></p>
+      <p>Pas de compte ? <button type="button" class="link-button" (click)="goToHome()">Retour à l'accueil</button></p>
     </div>
-  </div>
-</div>
+  </section>
+</main>

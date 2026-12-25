@@ -1,0 +1,50 @@
+<article class="page-wrap" *ngIf="post">
+  <a href="/blog" class="back">Tous les articles</a>
+
+  <header class="head">
+    <p class="meta">
+      <time [attr.datetime]="post.date">{{ post.date | date: 'd MMMM y' : '' : 'fr' }}</time>
+      <span>{{ minutes }} min de lecture</span>
+    </p>
+    <h1 class="title">{{ post.titre }}</h1>
+    <p class="lead">{{ post.resume }}</p>
+    <p class="tags"><span *ngFor="let t of post.tags" class="tag">{{ t }}</span></p>
+  </header>
+
+  <div class="body">
+    <ng-container *ngFor="let b of post.blocs; let i = index" [ngSwitch]="b.type">
+      <h2 *ngSwitchCase="'h2'">{{ $any(b).text }}</h2>
+      <p *ngSwitchCase="'p'">{{ $any(b).text }}</p>
+      <ul *ngSwitchCase="'ul'"><li *ngFor="let item of $any(b).items">{{ item }}</li></ul>
+      <figure *ngSwitchCase="'code'" class="vsc code">
+        <div class="vsc-tabs">
+          <span class="vsc-tab">{{ languageNames[i] }}</span>
+          <div class="vsc-actions">
+            <button type="button" class="vsc-btn" (click)="copy($any(b).code, i)">{{ copied === i ? 'Copié' : 'Copier' }}</button>
+          </div>
+        </div>
+        <div class="vsc-scroll" tabindex="0" role="region" [attr.aria-label]="'Extrait de code ' + languageNames[i]">
+          <div class="vsc-code">
+            <div class="vsc-line" *ngFor="let line of codeLines[i]; let n = index">
+              <span class="vsc-ln" aria-hidden="true">{{ n + 1 }}</span>
+              <span class="vsc-text"><span *ngFor="let t of line" [class]="t.cls">{{ t.text }}</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="vsc-status">
+          <span>{{ codeLines[i].length }} ligne{{ codeLines[i].length > 1 ? 's' : '' }}</span>
+          <span>{{ languageNames[i] }}</span>
+        </div>
+      </figure>
+    </ng-container>
+  </div>
+
+  <aside class="cta">
+    <h2>Un projet en tête ?</h2>
+    <p>Je construis des applications web avec la même exigence : sécurité, clarté, maintenance.</p>
+    <p class="links">
+      <a href="/tarif" class="btn primary">Demander un devis</a>
+      <a href="/contact" class="btn btn-outline-modern">Me contacter</a>
+    </p>
+  </aside>
+</article>

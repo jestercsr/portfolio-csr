@@ -58,12 +58,12 @@ export class FeedbackService {
   }
 
   getFeedbacks(): Observable<Feedback[]> {
-    const token = localStorage.getItem('authToken');
+    const token = localStorage.getItem('auth_token');
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
 
-    return this.http.get<ApiResponse<Feedback[]>>(this.apiUrl, { headers }).pipe(
+    return this.http.get<ApiResponse<Feedback[]>>(`${this.apiUrl}?limit=100`, { headers }).pipe(
       map(response => {
         return response.data.map((f: any) => ({
           ...f,
@@ -77,6 +77,8 @@ export class FeedbackService {
   }
 
   private loadFeedbacks(): void {
+    if (!localStorage.getItem('auth_token')) return;
+
     this.getFeedbacks().subscribe({
       next: () => {
         console.log('Feedbacks chargés');
@@ -88,7 +90,7 @@ export class FeedbackService {
   }
 
   resolveFeedback(feedbackId: string): Observable<Feedback> {
-    const token = localStorage.getItem('authToken');
+    const token = localStorage.getItem('auth_token');
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
@@ -111,7 +113,7 @@ export class FeedbackService {
   }
 
   deleteFeedback(feedbackId: string): Observable<void> {
-    const token = localStorage.getItem('authToken');
+    const token = localStorage.getItem('auth_token');
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
@@ -128,7 +130,7 @@ export class FeedbackService {
   }
 
   getStats(): Observable<any> {
-    const token = localStorage.getItem('authToken');
+    const token = localStorage.getItem('auth_token');
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });

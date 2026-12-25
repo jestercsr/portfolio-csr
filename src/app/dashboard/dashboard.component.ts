@@ -5,7 +5,7 @@ import { Feedback, FeedbackService } from '../_service/feedback.service';
 import { AuthService } from '../_service/auth.service';
 import { Router } from '@angular/router';
 import { NgFor, NgIf, SlicePipe } from '@angular/common';
-import { Title } from '@angular/platform-browser';
+import { SeoService } from '../_service/seo.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -39,13 +39,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
     private feedbackService: FeedbackService,
     private authService: AuthService,
     private router: Router,
-    private titleService: Title
-  ) {
-    this.titleService.setTitle('Dashboard - Portfolio de Jester CESAR');
-  }
+    private seo: SeoService
+  ) {}
 
   ngOnInit(): void {
     this.loadFeedbacks();
+    this.seo.update({
+      title: 'Dashboard - Portfolio de Jester CESAR',
+      description: 'Tableau de bord pour gérer les feedbacks et les statistiques.',
+      noindex: true
+    });
   }
 
   loadFeedbacks(): void {

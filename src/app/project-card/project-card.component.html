@@ -8,6 +8,7 @@
     <button class="btn btn-gradient" (click)="OpenProjectModal(project)">
       Voir plus
     </button>
+    <button *ngIf="studySlug" [routerLink]="['/portfolio', studySlug]" class="btn-caseStudy">Étude de cas</button>
   </div>
 
   <div class="project-footer">

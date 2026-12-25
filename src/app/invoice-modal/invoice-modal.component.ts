@@ -5,6 +5,14 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { bootstrapPrinterFill } from '@ng-icons/bootstrap-icons';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { QuoteOffer, DelayTier, RangeOption } from '../tarifs/tarifs.component';
+
+type PromoCode = 'none' | 'nouveau' | 'micro';
+ 
+interface BreakdownLine {
+  label: string;
+  amount: number;
+}
 
 @Component({
   selector: 'app-invoice-modal',
@@ -19,7 +27,7 @@ import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
   ],
 })
 export class InvoiceModalComponent implements OnInit {
-  public offer: any = null;
+  public offer!: QuoteOffer;
   public provider: any = null;
   public client: any = {
     name: '',
@@ -29,9 +37,29 @@ export class InvoiceModalComponent implements OnInit {
   public message: string = '';
   public today = new Date();
   public tva = 0;
-  public subtotal = 0;
-  public total = 0;
   public invoiceNumber = '';
+
+  public extraPages = 0;
+  public extraTickets = 0;
+  public selectedDelayIndex = 0;
+  public promo: PromoCode = 'none';
+ 
+  // ---- Champs pour les tarifs à la carte (unit-based) ----
+  public jours = 1;
+  public customPrice = 0;
+
+  public rangeSelections: Record<string, boolean | number> = {};
+ 
+  public readonly promoLabels: Record<PromoCode, string> = {
+    none: 'Aucune',
+    nouveau: 'Nouveau client (-10%)',
+    micro: 'Micro-entreprise / Association (-35%)',
+  };
+  public readonly promoRates: Record<PromoCode, number> = {
+    none: 0,
+    nouveau: 0.10,
+    micro: 0.35,
+  };
 
   constructor(public activeModal: NgbActiveModal) {}
 
@@ -47,19 +75,157 @@ export class InvoiceModalComponent implements OnInit {
       };
     }
 
-    if (this.offer && !this.message) {
-      this.message = `${this.offer.type} - ${this.offer.detail}\n\n${
-        this.offer.details?.slice(0, 3).join(', ') ||
-        this.offer.description ||
-        ''
-      }`;
+    if (this.offer.delays?.length) {
+      const defaultIndex = this.offer.delays.findIndex((d) => d.isDefault);
+      this.selectedDelayIndex = defaultIndex >= 0 ? defaultIndex : 0;
+    }
+ 
+    if (this.offer.unit === 'jour') {
+      this.jours = this.offer.joursDefault ?? 1;
+    }
+
+    if (this.offer.rangeOptions?.length) {
+      for (const opt of this.offer.rangeOptions) {
+        if (opt.type === 'checkbox') this.rangeSelections[opt.id] = false;
+        else if (opt.type === 'select') this.rangeSelections[opt.id] = opt.defaultChoiceIndex ?? 0;
+        else if (opt.type === 'stepper') this.rangeSelections[opt.id] = 0;
+      }
+    } else if (this.offer.unit === 'range' || this.offer.unit === 'custom') {
+      this.customPrice = this.offer.rangeMin ?? this.offer.prix;
+    }
+ 
+    if (!this.message) {
+      this.message = `${this.offer.type}\n\n${(this.offer.details || []).slice(0, 3).join(', ')}`;
     }
     this.generateInvoiceNumber();
-    this.calculateTotals();
   }
 
-  ngOnChanges() {
-    this.calculateTotals();
+  // ---- Steppers pages / tickets ----
+  incPages() {
+    if (!this.offer.pages) return;
+    if (this.extraPages < this.offer.pages.maxExtra) this.extraPages++;
+  }
+  decPages() {
+    if (this.extraPages > 0) this.extraPages--;
+  }
+  incTickets() {
+    if (!this.offer.tickets) return;
+    if (this.extraTickets < this.offer.tickets.maxExtra) this.extraTickets++;
+  }
+  decTickets() {
+    if (this.extraTickets > 0) this.extraTickets--;
+  }
+  get selectedDelay(): DelayTier | null {
+    return this.offer.delays?.[this.selectedDelayIndex] ?? null;
+  }
+
+  // ---- Options des tarifs "range" ----
+  isRangeChecked(id: string): boolean {
+    return !!this.rangeSelections[id];
+  }
+  getRangeSelectIndex(id: string): number {
+    return (this.rangeSelections[id] as number) ?? 0;
+  }
+  getRangeStepperCount(id: string): number {
+    return (this.rangeSelections[id] as number) ?? 0;
+  }
+
+  showGroupHeading(index: number): boolean {
+    const opts = this.offer.rangeOptions ?? [];
+    const group = opts[index]?.group;
+    return !!group && (index === 0 || opts[index - 1].group !== group);
+  }
+  toggleRangeCheckbox(id: string) {
+    this.rangeSelections[id] = !this.isRangeChecked(id);
+  }
+  setRangeSelect(id: string, index: number) {
+    this.rangeSelections[id] = index;
+  }
+  incRangeStepper(opt: RangeOption) {
+    const current = this.getRangeStepperCount(opt.id);
+    if (current < (opt.max ?? 0)) this.rangeSelections[opt.id] = current + 1;
+  }
+  decRangeStepper(opt: RangeOption) {
+    const current = this.getRangeStepperCount(opt.id);
+    if (current > 0) this.rangeSelections[opt.id] = current - 1;
+  }
+
+  // ---- Calcul du détail de la facture ----
+  get breakdown(): BreakdownLine[] {
+    const lines: BreakdownLine[] = [];
+ 
+    if (this.offer.delays?.length) {
+      const tier = this.selectedDelay!;
+      lines.push({ label: `${this.offer.type} — ${tier.label}`, amount: tier.price });
+    } else if (this.offer.unit === 'jour') {
+      lines.push({
+        label: `${this.offer.type} (${this.jours} jour${this.jours > 1 ? 's' : ''} × ${this.offer.prix} €)`,
+        amount: this.jours * this.offer.prix,
+      });
+    } else if (this.offer.rangeOptions?.length) {
+      lines.push({ label: `${this.offer.type} — base`, amount: this.offer.rangeMin ?? this.offer.prix });
+ 
+      for (const opt of this.offer.rangeOptions) {
+        const sel = this.rangeSelections[opt.id];
+ 
+        if (opt.type === 'checkbox' && sel) {
+          lines.push({ label: opt.label, amount: opt.price ?? 0 });
+        } else if (opt.type === 'select' && opt.choices?.length) {
+          const idx = typeof sel === 'number' ? sel : opt.defaultChoiceIndex ?? 0;
+          const choice = opt.choices[idx];
+          if (choice && choice.price) {
+            lines.push({ label: `${opt.label} — ${choice.label}`, amount: choice.price });
+          }
+        } else if (opt.type === 'stepper') {
+          const count = typeof sel === 'number' ? sel : 0;
+          if (count > 0) {
+            lines.push({
+              label: `${opt.label.replace(/\s*\(.*\)$/, '')} — ${count} × ${opt.unitPrice} €`,
+              amount: count * (opt.unitPrice ?? 0),
+            });
+          }
+        }
+      }
+    } else if (this.offer.unit === 'range' || this.offer.unit === 'custom') {
+      lines.push({ label: this.offer.type, amount: this.customPrice });
+    } else {
+      lines.push({ label: this.offer.type, amount: this.offer.prix });
+    }
+ 
+    if (this.offer.pages && this.extraPages > 0) {
+      lines.push({
+        label: `${this.extraPages} page(s) supplémentaire(s) × ${this.offer.pages.pricePerExtra} €`,
+        amount: this.extraPages * this.offer.pages.pricePerExtra,
+      });
+    }
+ 
+    if (this.offer.tickets && this.extraTickets > 0) {
+      lines.push({
+        label: `${this.extraTickets} ticket(s) de maintenance supplémentaire(s) × ${this.offer.tickets.pricePerExtra} €`,
+        amount: this.extraTickets * this.offer.tickets.pricePerExtra,
+      });
+    }
+    return lines;
+  }
+ 
+  get subtotalBeforePromo(): number {
+    return this.breakdown.reduce((sum, l) => sum + l.amount, 0);
+  }
+ 
+  get promoAmount(): number {
+    return -(this.subtotalBeforePromo * this.promoRates[this.promo]);
+  }
+ 
+  get subtotal(): number {
+    return this.subtotalBeforePromo + this.promoAmount;
+  }
+ 
+  get tvaAmount(): number {
+    return (this.subtotal * this.tva) / 100;
+  }
+ 
+  get total(): number {
+    return this.subtotal + this.tvaAmount;
   }
 
   close() {
@@ -71,12 +237,6 @@ export class InvoiceModalComponent implements OnInit {
     this.invoiceNumber = `${date.getFullYear()}-${
       date.getMonth() + 1
     }-${date.getDate()}-${Math.floor(Math.random() * 9000) + 1000}`;
-  }
-
-  calculateTotals() {
-    const prix = parseFloat(this.offer.prix.replace(/[^0-9.]/g, ''));
-    this.subtotal = prix;
-    this.total = this.subtotal + (this.subtotal * this.tva) / 100;
   }
 
   printPDF() {
@@ -93,30 +253,147 @@ export class InvoiceModalComponent implements OnInit {
             font-family: "Inter", sans-serif;
             padding: 40px;
             color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            min-height: 842px;
           }
-          .invoice-header {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 30px;
+          .invoice-notes {
+            flex: none;
           }
-          .section-title {
-            font-size: 18px;
+          .h3 {
+            font-size: calc(1.3rem + .6vw);
+          }
+          .h5 {
+            font-size: 1.25rem;
+          }
+          .h1 .h2 .h3 .h4 .h5 .h6 {
+            margin-top: 0;
+            line-height: 1.2;
+          }
+          .fw-semibold {
             font-weight: 600;
-            margin: 25px 0 8px;
           }
-          table {
+          .fw-bold {
+            font-weight: bold;
+          }
+          .text-end {
+            text-align: right!important;
+          }
+          .row {
+            --bs-gutter-x: 1.5rem;
+            --bs-gutter-y: 0;
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: calc(-1 * var(--bs-gutter-y));
+            margin-right: calc(-.5 * var(--bs-gutter-x));
+            margin-left: calc(-.5 * var(--bs-gutter-x));
+          }
+          .col-7 {
+            flex: 0 0 auto;
+            width: 58.33333333%;
+          }
+          .col-5 {
+            flex: 0 0 auto;
+            width: 41.66666667%;
+          }
+          .mt-auto {
+            margin-top: auto!important;
+          }
+          .mt-3 {
+            margin-top: 1rem!important;
+          }
+          .border {
+            border: 1px solid !important;
+          }
+          .text-center {
+            text-align: center!important;
+          }
+          .projet-modern {
+            position: relative;
+            color: #bdbdbd;
+            line-height: 1.6;
+          }
+          .my-3 {
+            margin-top: 1rem!important;
+            margin-bottom: 1rem!important;
+          }
+          .small {
+            font-size: 0.875rem!important;
+          }
+          img {
+            max-width: 80px;
+            height: auto;
+            margin-bottom: 10px;
+          }
+          .align-middle {
+            vertical-align: middle!important;
+          }
+          .table-invoice {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
             font-size: 15px;
           }
-          td {
+          .table-invoice thead {
+            text-align: left!important;
+          }
+          .table-invoice thead tr {
+            padding: 4px 0px;
+            border-bottom: 1px solid #ddd;
+          }
+          .table-invoice th {
+            padding: 12px 0;
+            font-weight: 600;
+            margin-left: 5px;
+            margin-right: 5px;
+            background: #e6e6e6;
+          }
+          .table-invoice td {
             padding: 10px 0;
-            border-bottom: 1px solid #e6e6e6;
+            border-bottom: 1px solid #eee;
+          }
+          .table-invoice .fw-bold td {
+            border-top: 2px solid #ccc;
+          }
+          .table-invoice.table-sm td {
+            padding: 6px 0;
           }
           .total {
-            font-weight: bold;
-            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: 5px;
+          }
+          .table-total {
+            width: 60%!important;
+            text-align: right!important;
+          }
+          .table-total td {
+            margin-top: .5rem;
+            margin-bottom: .5rem;
+          }
+          .border-top {
+            border-top: 1px solid !important;
+          }
+          .fs-5 {
+            font-size: 1.25rem!important;
+          }
+          .padding-2 {
+            padding: 0px 1rem;
+          }
+          hr {
+            margin: 1rem 0;
+            border: 0;
+            border-top: 1px solid;
+            color: inherit;
+            opacity: .25;
+          }
+          footer {
+            display: block;
+            position: sticky;
+          }         
+          .bottom-0 {
+            bottom: 0;
+            top: 50%;
           }
         </style>
       </head>
@@ -221,46 +498,28 @@ export class InvoiceModalComponent implements OnInit {
     page.drawText('Service', { x: 50, y: headerY, size: 12, font: bold });
     page.drawText('Prix', { x: 500, y: headerY, size: 12, font: bold });
 
-    // LINE
-    page.drawText(this.offer.type, { x: 50, y: 600, size: 12, font });
-    page.drawText(this.offer.prix + ' €', { x: 500, y: 600, size: 12, font });
-
-    // TOTAL STRIPE STYLE
-    page.drawText('Sous-total:', { x: 400, y: 520, size: 12, font });
-    page.drawText(this.subtotal.toFixed(2) + '€', {
-      x: 500,
-      y: 520,
-      size: 12,
-      font,
-    });
-
-    page.drawText('TVA (' + this.tva + '%):', {
-      x: 400,
-      y: 500,
-      size: 12,
-      font,
-    });
-    page.drawText(((this.subtotal * this.tva) / 100).toFixed(2) + '€', {
-      x: 500,
-      y: 500,
-      size: 12,
-      font,
-    });
-
-    page.drawText('TOTAL', {
-      x: 400,
-      y: 470,
-      size: 14,
-      font: bold,
-    });
-
-    page.drawText(this.total.toFixed(2) + ' €', {
-      x: 500,
-      y: 470,
-      size: 14,
-      font: bold,
-      color: rgb(0.15, 0.15, 0.15),
-    });
+    // Lignes dynamiques du détail (offre + options + promo)
+    let y = 600;
+    for (const line of this.breakdown) {
+      page.drawText(line.label.slice(0, 70), { x: 50, y, size: 10, font });
+      page.drawText(`${line.amount.toFixed(2)} €`, { x: 500, y, size: 10, font });
+      y -= 18;
+    }
+    if (this.promo !== 'none') {
+      page.drawText(`Remise — ${this.promoLabels[this.promo]}`, { x: 50, y, size: 10, font });
+      page.drawText(`${this.promoAmount.toFixed(2)} €`, { x: 500, y, size: 10, font });
+      y -= 18;
+    }
+ 
+    y -= 12;
+    page.drawText('Sous-total :', { x: 400, y, size: 12, font });
+    page.drawText(this.subtotal.toFixed(2) + ' €', { x: 500, y, size: 12, font });
+    y -= 20;
+    page.drawText(`TVA (${this.tva}%) :`, { x: 400, y, size: 12, font });
+    page.drawText(this.tvaAmount.toFixed(2) + ' €', { x: 500, y, size: 12, font });
+    y -= 24;
+    page.drawText('TOTAL', { x: 400, y, size: 14, font: bold });
+    page.drawText(this.total.toFixed(2) + ' €', { x: 500, y, size: 14, font: bold, color: rgb(0.15, 0.15, 0.15) });
 
     const pdfBytes = await pdfDoc.save();
     const blob = new Blob([new Uint8Array(pdfBytes)], {

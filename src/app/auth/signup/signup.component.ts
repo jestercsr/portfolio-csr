@@ -5,9 +5,9 @@ import { AuthService } from '../../_service/auth.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
-import { Title } from '@angular/platform-browser';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { bootstrapEyeFill, bootstrapEyeSlashFill } from '@ng-icons/bootstrap-icons';
+import { SeoService } from '../../_service/seo.service';
 
 @Component({
   selector: 'app-signup',
@@ -28,7 +28,7 @@ export class SignupComponent implements OnInit, OnDestroy {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private titleService: Title,
+    private seo: SeoService,
     private router: Router
   ) {
     this.signupForm = this.fb.group(
@@ -40,13 +40,17 @@ export class SignupComponent implements OnInit, OnDestroy {
       },
       { validators: this.passwordMatchValidator }
     );
-    this.titleService.setTitle('Inscription - Portfolio de Jester CESAR');
   }
 
   ngOnInit(): void {
     if (this.authService.isAuthenticated()) {
       this.router.navigateByUrl('/dashboard');
     }
+    this.seo.update({
+      title: 'Inscription - Portfolio de Jester CESAR',
+      description: 'Créez un compte pour accéder au tableau de bord.',
+      noindex: true
+    });
   }
 
   // Validateur personnalisé pour vérifier que les mots de passe correspondent

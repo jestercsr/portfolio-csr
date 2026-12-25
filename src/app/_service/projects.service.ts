@@ -98,7 +98,7 @@ export class ProjectsService {
       sommaire:
         "Projet final de la formation de Concepteur Développeur d'Applications",
       description:
-        'Développement d’une application web d’un service de streaming afin de regarder des films, séries et lectures en ligne d’animés, une plateforme de vente, gestion d’utilisateurs et des postes d’utilisateurs. Projet réalisé sur Next.js avec 2 bases de données SQL et NoSQL.',
+        'Plateforme de streaming avec gestion d\'utilisateurs et de contenu. Projet réalisé sur Next.js avec 2 bases de données SQL et NoSQL.',
       image: [
         '/projet/animeOne-screen1.webp',
         '/projet/animeOne-screen2.webp',
@@ -113,7 +113,7 @@ export class ProjectsService {
     {
       id: 6,
       nom: "Site de l'association Saint-Raphaël",
-      sommaire: "Création du site web de l'association Saint-Raphaël.",
+      sommaire: "Gestion des dons, bénéficiaires et membres pour une association.",
       description:
         "Développement d'un site web pour l'association Saint-Raphaël pour faciliter leur gestion des dons, de bénéficiaires et de membres. Projet réalisé sur Next.js.",
       image: ['/projet/raphael-screen1.webp', '/projet/raphael-screen2.webp'],
@@ -127,7 +127,7 @@ export class ProjectsService {
       id: 7,
       nom: 'Portfolio',
       sommaire:
-        'Création de mon portfolio afin de montrer mes projets et mes connaissances.',
+        'Site personnel présentant mes projets et compétences, développé sur Angular.',
       description:
         "Développement d'un site web pour montrer mes projets et mes connaissances. Projet réalisé sur Angular.",
       image: [
@@ -195,7 +195,7 @@ export class ProjectsService {
     {
       id: 11,
       nom: 'Nova ERP',
-      sommaire: "Création d'une application de gestion d'entreprise.",
+      sommaire: "Application de gestion d'entreprise couvrant ressources humaines, comptabilité, aide à la décision, vente et approvisionnement. Développée sur Next.js et packagée avec Electron.",
       description:
         "Développement d'une application web qui permet « de gérer l'ensemble des processus d'une entreprise en intégrant l'ensemble de ses fonctions, dont la gestion des ressources humaines, la gestion comptable et financière, l'aide à la décision, mais aussi la vente, la distribution, l'approvisionnement et le commerce électronique ». Projet réalisé sur Next.js.",
       image: [
@@ -210,6 +210,31 @@ export class ProjectsService {
       titre: 'Nova ERP - 2025',
       type: 'standard',
     },
+    {
+      id: 12,
+      nom: 'Formly',
+      sommaire: "Application web de création de formulaires dynamiques.",
+      description:
+        "Développement d'une application web qui permet de créer des formulaires dynamiques et de les partager. Projet réalisé sur Vite.js.",
+      image: ['/projet/formly-screen1.webp', '/projet/formly-screen2.webp', '/projet/formly-screen3.webp'],
+      tags: [Tag.VITEJS, Tag.TYPESCRIPT, Tag.TAILWINDCSS, Tag.REACT],
+      projectLink: 'https://github.com/jestercsr/formly',
+      where: 'En cours',
+      titre: 'Formly - 2026',
+      type: 'standard',
+    },
+    {
+      id: 13,
+      nom: 'Mobilus Prime',
+      sommaire: "Application web de ventes de produits de protections pour téléphones, ordinateurs, tablettes ou montres.",
+      description: "Développement d'une application web qui permet de vendre des produits de protections pour téléphones, ordinateurs, tablettes ou montres. Projet réalisé sur Readdy AI avec Vite.js et Tailwind CSS.",
+      image: ['/projet/mobilusPrime-screen1.webp', '/projet/mobilusPrime-screen2.webp', '/projet/mobilusPrime-screen3.webp', '/projet/mobilusPrime-screen4.webp'],
+      tags: [Tag.READDYAI, Tag.VITEJS, Tag.TAILWINDCSS, Tag.TYPESCRIPT, Tag.REACT],
+      projectLink: 'http://mobilusprime.com',
+      where: 'Readdy AI',
+      titre: 'Mobilus Prime - 2026',
+      type: 'standard',
+    }
   ];
 
   constructor() {}

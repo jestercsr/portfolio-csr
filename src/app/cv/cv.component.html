@@ -1,172 +1,107 @@
-<section class="cv-section container py-5 mt-5 text-center">
-  <div class="mb-5 fade-in">
-    <button class="btn btn-glass btn-lg" (click)="DownloadFile()">
-      <ng-icon id="icon" name="bootstrapDownload" class="me-2"></ng-icon>
-      Télécharger le CV (PDF)
-    </button>
-  </div>
+<div class="container my-5">
+  <header class="page-head">
+    <div class="page-wrap">
+      <span class="eyebrow">Curriculum vitae</span>
+      <h1>Jester Cesar</h1>
+      <p class="role">Développeur Full-Stack Freelance</p>
+      <p class="lead">
+        Concepteur Développeur d'Applications (Bac +3 / 4), orienté
+        développement web : React, Angular, Next.js et Node.js.
+      </p>
 
-  <!-- Compétences Techniques -->
-  <div ngbAccordion class="cv-accordion" [animation]="true">
-    <div ngbAccordionItem="Compétences Techniques">
-      <h2 ngbAccordionHeader>
-        <button ngbAccordionButton class="accordion-btn">
-          <ng-icon id="icon" name="bootstrapLaptop" class="me-2"></ng-icon> Compétences Techniques
-        </button>
-      </h2>
-      <div ngbAccordionCollapse>
-        <div ngbAccordionBody class="accordion-body-custom row">
-          <div class="col-md-6">
-            <h4 class="gradient-text">Langages & Frameworks</h4>
-            <ul
-              *ngFor="
-                let item of [
-                  'Java',
-                  'C',
-                  'C++',
-                  'Python',
-                  'HTML5',
-                  'CSS3',
-                  'JavaScript',
-                  'TypeScript',
-                  'Angular',
-                  'Node.js',
-                  'React',
-                  'Next.js',
-                  'React Native',
-                  'PHP'
-                ]
-              "
-            >
-              <li>{{ item }}</li>
-            </ul>
-          </div>
-          <div class="col-md-6">
-            <h4 class="gradient-text">Outils</h4>
-            <ul
-              *ngFor="
-                let items of [
-                  'Git',
-                  'GitHub',
-                  'VS Code',
-                  'Figma',
-                  'IntelliJ',
-                  'Eclipse',
-                  'Postman',
-                  'Docker',
-                  'Trello',
-                  'Jira',
-                  'MySQL',
-                  'NoSQL',
-                  'API',
-                  'UML'
-                ]
-              "
-            >
-              <li>{{ items }}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Projets -->
-  <div ngbAccordion class="cv-accordion mt-4" [animation]="true">
-    <div ngbAccordionItem="Projets">
-      <h2 ngbAccordionHeader>
-        <button ngbAccordionButton class="accordion-btn"><ng-icon id="icon" name="bootstrapRocketTakeoff" class="me-2"></ng-icon> Projets</button>
-      </h2>
-      <div ngbAccordionCollapse>
-        <div
-          ngbAccordionBody
-          class="accordion-body-custom"
-          *ngFor="let project of projects"
+      <div class="actions">
+        <a
+          class="btn primary"
+          (click)="DownloadFile()"
         >
-          <ng-template
-            ><app-cv-modal [project]="project"></app-cv-modal
-          ></ng-template>
-        </div>
+          <ng-icon name="bootstrapDownload" aria-hidden="true"></ng-icon>
+          Télécharger le CV (PDF)
+        </a>
+        <a class="btn btn-outline-modern" href="/contact">Me contacter</a>
       </div>
-    </div>
-  </div>
 
-  <!-- Formations -->
-  <div ngbAccordion class="cv-accordion mt-4" [animation]="true">
-    <div ngbAccordionItem="Formations">
-      <h2 ngbAccordionHeader>
-        <button ngbAccordionButton class="accordion-btn"><ng-icon id="icon" name="bootstrapMortarboardFill" class="me-2"></ng-icon> Formations</button>
-      </h2>
-      <div ngbAccordionCollapse>
-        <div
-          ngbAccordionBody
-          class="accordion-body-custom"
-          *ngFor="let formations of formation"
-        >
-          <ng-template
-            ><app-cv-formations [formation]="formations"></app-cv-formations
-          ></ng-template>
+      <dl class="facts">
+        <div>
+          <dt>Localisation</dt>
+          <dd>Goussainville (95)</dd>
         </div>
-      </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:jester.csr@gmail.com">jester.csr&#64;gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Téléphone</dt>
+          <dd><a href="tel:0604523270">06 04 52 32 70</a></dd>
+        </div>
+      </dl>
     </div>
-  </div>
+  </header>
 
-  <!-- Langues -->
-  <div ngbAccordion class="cv-accordion mt-4" [animation]="true">
-    <div ngbAccordionItem="Langues">
-      <h2 ngbAccordionHeader>
-        <button ngbAccordionButton class="accordion-btn"><ng-icon id="icon" name="bootstrapGlobeAmericas" class="me-2"></ng-icon> Langues</button>
-      </h2>
-      <div ngbAccordionCollapse>
-        <div ngbAccordionBody class="accordion-body-custom">
-          <ul>
-            <li>Français - Natif</li>
-            <li>Anglais - C1</li>
-            <li>Espagnol - B1</li>
+  <div class="cv-body">
+    <div class="page-wrap cv-layout">
+      <main class="cv-main">
+        <section class="block" aria-labelledby="skills-title">
+          <h2 id="skills-title" class="sec-title">Compétences</h2>
+          <div class="skill-groups">
+            <div>
+              <h3 class="group-title">Langages et frameworks</h3>
+              <ul class="pills">
+                <li *ngFor="let item of languages">{{ item }}</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="group-title">Outils</h3>
+              <ul class="pills">
+                <li *ngFor="let item of tools">{{ item }}</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="projects-title">
+          <h2 id="projects-title" class="sec-title">Projets</h2>
+          <ul class="entries">
+            <li *ngFor="let project of projects">
+              <app-cv-modal [project]="project" />
+            </li>
           </ul>
-        </div>
-      </div>
-    </div>
-  </div>
+        </section>
 
-  <!-- Soft Skills -->
-  <div ngbAccordion class="cv-accordion mt-4" [animation]="true">
-    <div ngbAccordionItem="Soft Skills">
-      <h2 ngbAccordionHeader>
-        <button ngbAccordionButton class="accordion-btn"><ng-icon id="icon" name="bootstrapServer" class="me-2"></ng-icon> Soft Skills</button>
-      </h2>
-      <div ngbAccordionCollapse>
-        <div ngbAccordionBody class="accordion-body-custom">
-          <ul>
-            <li>Autonomie</li>
-            <li>Gestion de projets</li>
-            <li>Créativité</li>
-            <li>Travail en équipe</li>
-            <li>Organisation</li>
+        <section class="block" aria-labelledby="formations-title">
+          <h2 id="formations-title" class="sec-title">Formations</h2>
+          <ul class="entries">
+            <li *ngFor="let formation of formations">
+              <app-cv-formations [formation]="formation" />
+            </li>
           </ul>
-        </div>
-      </div>
-    </div>
-  </div>
+        </section>
+      </main>
 
-  <!-- Intérêts -->
-  <div ngbAccordion class="cv-accordion mt-4" [animation]="true">
-    <div ngbAccordionItem="Intérêts">
-      <h2 ngbAccordionHeader>
-        <button ngbAccordionButton class="accordion-btn">
-          <ng-icon id="icon" name="bootstrapController" class="me-2"></ng-icon> Centres d'intérêt
-        </button>
-      </h2>
-      <div ngbAccordionCollapse>
-        <div ngbAccordionBody class="accordion-body-custom">
-          <ul>
-            <li>Dessin</li>
-            <li>Jeux vidéos (EA FC, UFC, WWE 2K, NBA 2K, Tekken...)</li>
-            <li>Mangas (Naruto, DBZ, One Piece, Demon Slayer...)</li>
-            <li>Musculation</li>
+      <aside class="cv-aside">
+        <section class="side-block" aria-labelledby="langs-title">
+          <h2 id="langs-title" class="side-title">Langues</h2>
+          <ul class="rows">
+            <li *ngFor="let lang of spokenLanguages">
+              <span class="row-name">{{ lang.name }}</span>
+              <span class="row-level">{{ lang.level }}</span>
+            </li>
           </ul>
-        </div>
-      </div>
+        </section>
+
+        <section class="side-block" aria-labelledby="soft-title">
+          <h2 id="soft-title" class="side-title">Soft skills</h2>
+          <ul class="plain">
+            <li *ngFor="let item of softSkills">{{ item }}</li>
+          </ul>
+        </section>
+
+        <section class="side-block" aria-labelledby="interests-title">
+          <h2 id="interests-title" class="side-title">Centres d'intérêt</h2>
+          <ul class="plain">
+            <li *ngFor="let item of interests">{{ item }}</li>
+          </ul>
+        </section>
+      </aside>
     </div>
   </div>
-</section>
+</div>

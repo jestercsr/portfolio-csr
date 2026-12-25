@@ -1,0 +1,17 @@
+<section class="faq" aria-labelledby="faq-title">
+  <div class="faq-head">
+    <p class="kicker">Questions fréquentes</p>
+    <h2 id="faq-title" class="title">Avant de demander un devis</h2>
+    <p class="lead">Une autre question ? <a href="/contact">Écrivez-moi</a>, je réponds rapidement.</p>
+  </div>
+
+  <div class="faq-list">
+    <details *ngFor="let item of items" class="faq-item">
+      <summary>
+        <span>{{ item.question }}</span>
+        <span class="faq-icon" aria-hidden="true"></span>
+      </summary>
+      <p>{{ item.reponse }}</p>
+    </details>
+  </div>
+</section>

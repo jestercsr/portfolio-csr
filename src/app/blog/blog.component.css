@@ -1,0 +1,32 @@
+:host {
+  --k-line: var(--line, #2c2a33);
+  --k-ink: var(--ink, #edebe6);
+  --k-muted: var(--muted, #93909b);
+  --k-accent: var(--accent, #024fcc);
+  display: block; min-height: 100vh;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+.page-wrap { max-width: 1120px; margin: 0 auto; padding: 72px 24px 96px; }
+.kicker { font-family: var(--font-mono); font-size: 13px; color: var(--k-accent); margin: 0 0 16px; }
+.title { font-family: var(--font-display); color: var(--k-accent); font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 1; letter-spacing: -0.04em; font-weight: 600; margin: 0 0 20px; }
+.lead { color: var(--k-muted); font-size: 1.1rem; line-height: 1.6; max-width: 48ch; margin: 0; }
+.head { padding-bottom: 56px; }
+
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--k-line); }
+.post { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 32px; padding: 36px 0; border-bottom: 1px solid var(--k-line); color: inherit; text-decoration: none; }
+.post-date { font-family: var(--font-mono); font-size: 13px; color: var(--k-muted); padding-top: 6px; }
+.post h2 { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -0.02em; line-height: 1.15; font-weight: 600; margin: 0 0 12px; transition: color 0.2s ease; }
+.post:hover h2 { color: var(--k-accent); }
+.post:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 4px; }
+.post-main p { margin: 0 0 16px; color: var(--k-muted); line-height: 1.65; max-width: 62ch; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 0 !important; }
+.tag { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border: 1px solid var(--k-line); border-radius: 2px; }
+.read { font-family: var(--font-mono); font-size: 12px; }
+
+@media (max-width: 700px) {
+  .page-wrap { padding: 48px 16px 72px; }
+  .post { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .post-date { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

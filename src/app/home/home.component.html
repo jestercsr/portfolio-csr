@@ -1,50 +1,29 @@
-<section
-  id="home"
-  class="hero-section d-flex align-items-center justify-content-center text-center"
->
-  <div class="hero-inner">
-    <h1 class="display-3 fw-bold mb-4 reveal-text">
-      Je conçois des
-      <span class="gradient-text typing"></span>
-    </h1>
-    <p class="projet-modern lead mb-4 fade-in-delay">
-      Solutions web élégantes, performantes et sur mesure.
-    </p>
-    <div>
-      <a
-        href="/portfolio"
-        class="btn btn-glass btn-lg animate__animated animate__zoomIn animate__delay-2s"
-      >
-        Voir mes projets
-      </a>
-      <a href="/contact" class="btn btn-outline-modern btn-lg animate__animated animate__zoomIn animate__delay-2s">
-        Contactez-moi
-      </a>
-    </div>
+<header class="hero wrap">
+  <span class="hero-label">Développeur Full-Stack — Île-de-France</span>
+  <h1 class="headline">Je construis des applications web qui tiennent<span class="rule"></span>en production, pas seulement en démo.</h1>
+  <p class="sub">React, Angular et Node.js au quotidien. J'accompagne des projets de la maquette à la mise en ligne, avec une attention particulière portée au détail et à la fiabilité.</p>
+  <div class="hero-actions">
+    <a href="/portfolio" class="btn primary">Voir les projets</a>
+    <a href="/contact" class="btn btn-outline-modern">Me contacter</a>
   </div>
+</header>
 
-  <canvas id="heroCanvas"></canvas>
-</section>
-
-<section id="about" class="mention-modern container py-5" appReveal>
-  <div class="row align-items-center g-5">
+<section id="about" class="py-5" appReveal>
+  <div class="wrap about-grid">
     <!-- Texte -->
-    <div class="col-lg-6 fade-in">
-      <h2 class="gradient-text fw-bold mb-3">À propos de moi</h2>
+    <div>
       <p class="lead mb-4">
-        Salut! Je suis <strong>Jester CESAR</strong>, un développeur web
-        freelance passionné par la création de sites web dynamiques et modernes
-        et par les mangas tels que Naruto, Dragon Ball Z ou One Piece. Autonome,
-        rigoureux et curieux, j'aime apprendre de nouvelles choses et je suis
-        toujours ouvert aux nouvelles idées.
+        <strong>Jester CESAR</strong>, développeur web freelance basé en Île-de-France. Titulaire du titre 
+        professionnel Concepteur Développeur d'Applications, je conçois des interfaces élégantes et des architectures 
+        fiables — du site vitrine à l'application métier complète.
       </p>
       <p class="lead mb-4">
-        Curieux, rigoureux et créatif, j’aime transformer des idées en
-        interfaces élégantes et performantes. J’accorde une attention
-        particulière à l’UX/UI et à la fluidité de chaque interaction.
+        Autonome et rigoureux, j'aime comprendre le besoin réel derrière une demande avant d'écrire la première ligne de code. 
+        J'accorde une attention particulière à l'UX/UI et à la fluidité de chaque interaction —
+        chaque projet est pensé pour être maintenable, rapide, et fidèle au cahier des charges du client<span class="cursor">&nbsp;</span>
       </p>
       <div class="mt-4">
-        <a class="btn btn-glass" (click)="DownloadFile()">
+        <a class="btn primary" (click)="DownloadFile()">
           <i class="bi bi-file-earmark-person me-2"></i>
           Télécharger mon CV
         </a>
@@ -74,7 +53,7 @@
         *ngFor="let skill of skills"
       >
         <span class="iconify skill-icon"
-          [attr.data-icon]="skill.icon" [ariaLabel]="skill.name">
+          [attr.data-icon]="skill.icon" [ariaLabel]="skill.name" [title]="skill.name">
         </span>
       </div>
 
@@ -83,7 +62,7 @@
         *ngFor="let skill of skills"
       >
         <span class="iconify skill-icon"
-          [attr.data-icon]="skill.icon" [ariaLabel]="skill.name">
+          [attr.data-icon]="skill.icon" [ariaLabel]="skill.name" [title]="skill.name">
         </span>
       </div>
 
@@ -91,34 +70,36 @@
   </div>
 </section>
 
-<section id="projects" class="featured-project container py-5" appReveal>
-  <div class="text-center mb-5 fade-in about-modern">
-    <h2 class="gradient-text fw-bold">Mon dernier projet</h2>
-    <p>Un aperçu de mon travail le plus récent. Explorez mes créations.</p>
-  </div>
+<section id="projects" class="featured-project py-5" appReveal>
+  <div class="wrap">
+    <div class="fade-in section-head">
+      <h2>Projet récent</h2>
+      <p>Un aperçu de mon travail le plus récent. Explorez mes créations.</p>
+    </div>
 
-  <div class="project-card mx-auto fade-in-delay">
-    <div class="project-image-wrapper">
-      <ngb-carousel [interval]="6000" class="rounded-4 overflow-hidden">
-        <ng-template ngbSlide *ngFor="let image of featuredProjects.image">
-          <img
-            [src]="image"
-            [alt]="featuredProjects.nom"
-            class="w-100 d-block project-image"
-          />
-        </ng-template>
-      </ngb-carousel>
-      <div
-        class="project-overlay d-flex flex-column justify-content-center text-center"
-      >
-        <h3 class="text-white fw-bold mb-2">{{ featuredProjects.nom }}</h3>
-        <p class="text-light small">{{ featuredProjects.sommaire }}</p>
-        <a
-          href="/portfolio"
-          routerLinkActive="active"
-          class="btn btn-glass mt-3 align-self-center"
-          >Voir tous mes projets</a
+    <div class="project-card mx-auto fade-in-delay">
+      <div class="project-image-wrapper">
+        <ngb-carousel [interval]="6000" class="rounded-4 overflow-hidden">
+          <ng-template ngbSlide *ngFor="let image of featuredProjects.image">
+            <img
+              [src]="image"
+              [alt]="featuredProjects.nom"
+              class="w-100 d-block project-image"
+            />
+          </ng-template>
+        </ngb-carousel>
+        <div
+          class="project-overlay d-flex flex-column justify-content-center text-center"
         >
+          <h3 class="text-white fw-bold mb-2">{{ featuredProjects.nom }}</h3>
+          <p class="text-light small">{{ featuredProjects.sommaire }}</p>
+          <a
+            href="/portfolio"
+            routerLinkActive="active"
+            class="btn primary mt-3 align-self-center"
+            >Voir tous mes projets</a
+          >
+        </div>
       </div>
     </div>
   </div>
@@ -126,92 +107,60 @@
 
 <!-- SECTION TARIFS -->
 <section id="tarifs" class="pricing-section py-5" appReveal>
-  <div class="container text-center">
-    <h2 class="gradient-text fw-bold mb-5">Mes Formules</h2>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Formules</h2>
+      <p>Facturation, livraison des accès, sauvegarde avant mise en ligne et mentions légales inclus dans chaque formule.</p>
+    </div>
 
-    <p class="about-modern">Inclus dans chaque formule :</p>
-    <ul class="list-inline small mb-5 about-modern">
-      <li class="list-inline-item mx-2"><ng-icon id="icon" name="bootstrapBriefcaseFill"></ng-icon> Facturation</li>
-      <li class="list-inline-item mx-2"><ng-icon id="icon" name="bootstrapRocketTakeoff"></ng-icon> Livraison tous les accès</li>
-      <li class="list-inline-item mx-2"><ng-icon id="icon" name="bootstrapStopwatch"></ng-icon> Engagement sur les délais</li>
-      <li class="list-inline-item mx-2">
-        <ng-icon id="icon" name="bootstrapFloppy2Fill"></ng-icon> Sauvegarde du site avant mise en ligne
-      </li>
-      <li class="list-inline-item mx-2">
-        <ng-icon id="icon" name="bootstrapFileEarmarkFill"></ng-icon> Mentions légales, politique de confidentialité
-      </li>
-    </ul>
-
-    <div class="row g-4 justify-content-center">
-      <!-- FORMULE 1 -->
-      <div class="col-md-4">
-        <div class="card pricing-card shadow-lg border-0 rounded-4 bg-glass">
-          <div class="card-body">
-            <h3 class="card-title gradient-text">Formule Starter</h3>
-            <h4 class="price">à partir de <span>1500 €</span></h4>
-            <ul class="list-unstyled mt-3 mb-4">
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Site vitrine (max 5 pages)</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Maquette simple</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> 1 formulaire de contact</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Cahier des charges personnalisé</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Mise en ligne (hébergement client)</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> 3 tickets de maintenance inclus</li>
-            </ul>
-            <p class="small about-modern">
-              Délais 10 à 15 jours (si 15 → 2500 €)
-            </p>
-          </div>
-        </div>
+    <div class="pricing-table">
+      <div class="pricing-row head">
+        <div>Formule</div>
+        <div>Starter <div class="price-num">1500 €</div></div>
+        <div>Booster <div class="price-num">4000 €</div></div>
+        <div>Pro Max <div class="price-num">7000 €</div></div>
       </div>
-
-      <!-- FORMULE 2 -->
-      <div class="col-md-4">
-        <div class="card pricing-card shadow-lg border-0 rounded-4 bg-glass">
-          <div class="card-body">
-            <h3 class="card-title gradient-text">Formule Booster</h3>
-            <h4 class="price">à partir de <span>5000 €</span></h4>
-            <ul class="list-unstyled mt-3 mb-4">
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Site vitrine / e-commerce léger (max 8 pages)</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Maquette responsive</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Formulaires avancés</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Tableau de bord Admin personnalisé</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Aide achat nom de domaine + hébergement</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> SEO</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> 6 tickets de maintenance inclus</li>
-            </ul>
-            <p class="small about-modern">
-              Délais 3 semaines (si 22 jours → 6500 €)
-            </p>
-          </div>
-        </div>
+      <div class="pricing-row">
+        <div>Pages</div>
+        <div>Jusqu'à 5</div>
+        <div>Jusqu'à 8</div>
+        <div>Jusqu'à 12</div>
       </div>
-
-      <!-- FORMULE 3 -->
-      <div class="col-md-4">
-        <div class="card pricing-card shadow-lg border-0 rounded-4 bg-glass">
-          <div class="card-body">
-            <h3 class="card-title gradient-text">Formule Pro Max</h3>
-            <h4 class="price">à partir de <span>8000 €</span></h4>
-            <ul class="list-unstyled mt-3 mb-4">
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Accompagnement complet</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Site e-commerce ou app web (max 12 pages)</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Plusieurs maquettes UX/UI</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Contrat de suivi mensuel possible</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Aide à la rédaction de contenu</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> Interface admin complète (CRUD)</li>
-              <li><ng-icon id="icon" name="bootstrapCheck2Circle" /> 10 tickets de maintenance inclus</li>
-            </ul>
-            <p class="small about-modern">
-              Délais 1 à 3 mois (si 3 mois → 12000 €)
-            </p>
-          </div>
-        </div>
+      <div class="pricing-row">
+        <div>Maquette</div>
+        <div>Simple</div>
+        <div>Responsive</div>
+        <div>Plusieurs UX/UI</div>
+      </div>
+      <div class="pricing-row">
+        <div>Formulaires</div>
+        <div>1 formulaire contact</div>
+        <div>Formulaires avancés</div>
+        <div>Aide rédaction contenu</div>
+      </div>
+      <div class="pricing-row">
+        <div>Admin</div>
+        <div>—</div>
+        <div>Tableau de bord personnalisé</div>
+        <div>Interface admin complète (CRUD)</div>
+      </div>
+      <div class="pricing-row">
+        <div>Maintenance</div>
+        <div>3 tickets inclus</div>
+        <div>6 tickets inclus</div>
+        <div>10 tickets inclus</div>
+      </div>
+      <div class="pricing-row">
+        <div>Délais</div>
+        <div>10 à 15 jours</div>
+        <div>3 semaines</div>
+        <div>1 à 3 mois</div>
       </div>
     </div>
 
     <a
       href="/tarif"
-      class="btn btn-glass mt-5 btn-lg animate__animated animate__zoomIn animate__delay-2s"
+      class="btn primary mt-5 btn-lg animate__animated animate__zoomIn animate__delay-2s"
     >
       Voir tous mes tarifs
     </a>

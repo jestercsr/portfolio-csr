@@ -40,16 +40,17 @@
         </div>
         <!-- CODE PANEL -->
         <div
-          class="sandbox-panel code-panel"
+          class="sandbox-panel code-panel vsc"
           [class.hidden]="activeTab === 'preview'"
         >
           <!-- FILE EXPLORER -->
-          <aside class="file-explorer">
+          <aside class="vsc-explorer" aria-label="Explorateur de fichiers">
+            <div class="vsc-explorer-title">Explorateur</div>
             <ng-template #recursiveTree let-nodes let-level="level">
               <ng-container *ngFor="let node of nodes">
                 <div
                   *ngIf="node.type === 'folder'"
-                  class="tree-item folder"
+                  class="vsc-row folder"
                   [style.paddingLeft.px]="level * 14"
                 >
                   <div
@@ -59,7 +60,7 @@
                     <span class="iconify" [attr.data-icon]="node.expanded ? 'mdi:chevron-down' : 'mdi:chevron-right'" data-inline="false" style="color:#888;"></span>
                     <!-- icône dossier -->
                     <span class="iconify" [attr.data-icon]="getFileIcon(node.name, node.type === 'folder').icon" data-inline="false"></span>
-                    <span>{{ node.name }}</span>
+                    <span class="vsc-row-label">{{ node.name }}</span>
                   </div>
 
                   <div *ngIf="node.expanded">
@@ -70,32 +71,81 @@
                 </div>
                 <div
                   *ngIf="node.type === 'file'"
-                  class="tree-item file"
+                  class="vsc-row file"
                   [class.active]="node === selectedFile"
-                  [style.paddingLeft.px]="level * 14 + 22"
+                  [attr.aria-selected]="node === selectedFile"
+                  [style.paddingLeft.px]="level * 12 + 26"
                   (click)="selectFile(node)"
                 >
                   <span class="iconify" [attr.data-icon]="getFileIcon(node.name).icon" data-inline="false"></span>
-                  <span>{{ node.name }}</span>
+                  <span class="vsc-row-label">{{ node.name }}</span>
                 </div>
               </ng-container>
             </ng-template>
 
-            <ng-container
-              *ngTemplateOutlet="recursiveTree; context: { $implicit: fileTree, level: 0 }"
-            ></ng-container>
+            <div class="vsc-state error" *ngIf="treeError" role="alert">{{ treeError }}</div>
+            <div role="tree">
+              <ng-container
+                *ngTemplateOutlet="recursiveTree; context: { $implicit: fileTree, level: 0 }"
+              ></ng-container>
+            </div>
           </aside>
 
           <!-- CODE VIEW -->
-          <section class="editor-container">
-            <div class="line-numbers">
-              <span *ngFor="let _ of fileContent.split('\n'); let i = index">
-                {{ i + 1 }}
-              </span>
-            </div>
-            <div class="code-viewer flex-fill ps-3">
-              <pre><code #codeBlock class="language-ts">{{ fileContent }}</code></pre>
-            </div>
+          <section class="vsc-main" aria-label="Contenu du fichier">
+            <ng-container *ngIf="selectedFile; else noFile">
+              <div class="vsc-tabs">
+                <span class="vsc-tab">
+                  <span class="iconify" [attr.data-icon]="getFileIcon(selectedFile.name).icon" data-inline="false"></span>
+                  {{ selectedFile.name }}
+                </span>
+                <div class="vsc-actions">
+                  <button type="button" class="vsc-btn" (click)="copyCode()">{{ copied ? 'Copié' : 'Copier' }}</button>
+                </div>
+              </div>
+
+              <nav class="vsc-breadcrumb" aria-label="Chemin du fichier">
+                <span *ngFor="let part of breadcrumb">{{ part }}</span>
+              </nav>
+
+              <p class="vsc-state" *ngIf="isLoadingFile" role="status">Chargement…</p>
+              <p class="vsc-state error" *ngIf="fileError" role="alert">{{ fileError }}</p>
+
+              <div
+                class="vsc-scroll"
+                tabindex="0"
+                role="region"
+                [attr.aria-label]="'Code de ' + selectedFile.name"
+                *ngIf="!isLoadingFile && !fileError"
+              >
+                <div class="vsc-code">
+                  <div
+                    class="vsc-line"
+                    *ngFor="let line of lines; let i = index; trackBy: trackByIndex"
+                    [class.active]="activeLine === i + 1"
+                    (click)="setActiveLine(i + 1)"
+                  >
+                    <span class="vsc-ln" aria-hidden="true">{{ i + 1 }}</span>
+                    <span class="vsc-text"><span *ngFor="let t of line" [class]="t.cls">{{ t.text }}</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vsc-status" *ngIf="!isLoadingFile && !fileError">
+                <span class="vsc-status-group">
+                  <span>Ln {{ activeLine }}</span>
+                  <span>{{ lines.length }} ligne{{ lines.length > 1 ? 's' : '' }}</span>
+                </span>
+                <span class="vsc-status-group">
+                  <span>UTF-8</span>
+                  <span>{{ languageName }}</span>
+                </span>
+              </div>
+            </ng-container>
+
+            <ng-template #noFile>
+              <p class="vsc-state" *ngIf="!treeError">Sélectionnez un fichier dans l'explorateur.</p>
+            </ng-template>
           </section>
         </div>
       </div>

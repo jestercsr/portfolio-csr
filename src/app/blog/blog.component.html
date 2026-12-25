@@ -1,0 +1,23 @@
+<main class="page-wrap">
+  <header class="head">
+    <p class="kicker">Blog</p>
+    <h1 class="title">Notes de terrain.</h1>
+    <p class="lead">Ce que j'apprends en construisant des applications : sécurité, Angular, Node.js, architecture.</p>
+  </header>
+
+  <ul class="list">
+    <li *ngFor="let p of posts">
+      <a [routerLink]="['/blog', p.slug]" class="post">
+        <time class="post-date" [attr.datetime]="p.date">{{ p.date | date: 'd MMM y' : '' : 'fr' }}</time>
+        <div class="post-main">
+          <h2>{{ p.titre }}</h2>
+          <p>{{ p.resume }}</p>
+          <p class="post-meta">
+            <span *ngFor="let t of p.tags" class="tag">{{ t }}</span>
+            <span class="read">{{ blog.readingTime(p) }} min de lecture</span>
+          </p>
+        </div>
+      </a>
+    </li>
+  </ul>
+</main>

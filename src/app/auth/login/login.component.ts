@@ -5,9 +5,9 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../_service/auth.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { Title } from '@angular/platform-browser';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { bootstrapEyeFill, bootstrapEyeSlashFill } from '@ng-icons/bootstrap-icons';
+import { SeoService } from '../../_service/seo.service';
 
 @Component({
   selector: 'app-login',
@@ -21,6 +21,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   loginForm: FormGroup;
   isLoading = false;
   errorMessage = '';
+  successMessage = '';
   showPassword = false;
   returnUrl = '/dashboard';
   private destroy$ = new Subject<void>();
@@ -29,34 +30,47 @@ export class LoginComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router,
-    private titleService: Title,
+    private seo: SeoService,
     private route: ActivatedRoute
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(8)]]
     });
-    this.titleService.setTitle('Connexion - Portfolio de Jester CESAR');
   }
 
   ngOnInit(): void {
-    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard';
+    const params = this.route.snapshot.queryParams;
+    this.returnUrl = params['returnUrl'] || '/dashboard';
+
+    // Message affiché après une réinitialisation réussie
+    if (params['reset'] === 'success') {
+      this.successMessage = 'Mot de passe modifié. Vous pouvez vous connecter.';
+    }
+
     if (this.authService.isAuthenticated()) {
       this.router.navigateByUrl(this.returnUrl);
     }
+    this.seo.update({
+      title: 'Connexion - Portfolio de Jester CESAR',
+      description: 'Connectez-vous pour accéder au tableau de bord.',
+      noindex: true
+    });
   }
 
   getEmailError(): string {
     const control = this.loginForm.get('email');
-    if (control?.hasError('required')) return 'Email requis';
-    if (control?.hasError('email')) return 'Email invalide';
+    if (!control?.touched) return '';
+    if (control.hasError('required')) return 'Email requis';
+    if (control.hasError('email')) return 'Email invalide';
     return '';
   }
 
   getPasswordError(): string {
     const control = this.loginForm.get('password');
-    if (control?.hasError('required')) return 'Mot de passe requis';
-    if (control?.hasError('minlength')) return 'Minimum 8 caractères';
+    if (!control?.touched) return '';
+    if (control.hasError('required')) return 'Mot de passe requis';
+    if (control.hasError('minlength')) return 'Minimum 8 caractères';
     return '';
   }
 
@@ -65,6 +79,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 
     this.isLoading = true;
     this.errorMessage = '';
+    this.successMessage = '';
 
     const { email, password } = this.loginForm.value;
 
@@ -82,7 +97,14 @@ export class LoginComponent implements OnInit, OnDestroy {
       });
   }
 
-  goToSignup(): void {
+  goToForgotPassword(): void {
+    const email = this.loginForm.get('email')?.value;
+    this.router.navigate(['/auth/forgot-password'], {
+      queryParams: email ? { email } : {}
+    });
+  }
+
+  goToHome(): void {
     this.router.navigate(['/']);
   }
 

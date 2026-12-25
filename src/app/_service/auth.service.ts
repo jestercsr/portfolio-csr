@@ -100,6 +100,39 @@ export class AuthService {
       );
   }
 
+  // Mot de passe oublié
+  forgotPassword(email: string): Observable<{ success: boolean; message: string }> {
+    return this.http.post<{ success: boolean; message: string }>(`${this.apiUrl}/forgot-password`, { email })
+      .pipe(
+        catchError(error => {
+          const message = error.error?.message || error.error?.error || 'Impossible d\'envoyer la demande';
+          return throwError(() => message);
+        })
+      );
+  }
+
+  // Vérifie que le lien reçu par e-mail est encore valide
+  verifyResetToken(token: string): Observable<{ valid: boolean; expiresAt?: string }> {
+    return this.http.post<{ valid: boolean; expiresAt?: string }>(`${this.apiUrl}/verify-reset-token`, { token })
+      .pipe(
+        catchError(error => {
+          const message = error.error?.error || 'Lien invalide ou expiré';
+          return throwError(() => message);
+        })
+      );
+  }
+
+  // Nouveau mot de passe
+  resetPassword(request: { token: string; email: string; password: string }): Observable<{ success: boolean; message: string }> {
+    return this.http.post<{ success: boolean; message: string }>(`${this.apiUrl}/reset-password`, request)
+      .pipe(
+        catchError(error => {
+          const message = error.error?.message || error.error?.error || 'Erreur lors de la réinitialisation';
+          return throwError(() => message);
+        })
+      );
+  }
+
   // Se déconnecter
   logout(): Observable<void> {
     return this.http.post<void>(`${this.apiUrl}/sign-out`, {})

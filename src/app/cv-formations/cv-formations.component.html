@@ -1,7 +1,11 @@
-<div class="formation-card p-3 border rounded-4 shadow-sm text-start">
-  <h4 class="fw-bold gradient-text mb-1">{{ formation.titre }}</h4>
-  <p class="mb-0">
-    <strong>{{ formation.etablissement }}</strong> • {{ formation.annee }}
-  </p>
-  <small class="projet-modern">Obtenu : {{ formation.obtenu }}</small>
-</div>
+<article class="entry">
+  <p class="period">{{ formation.annee }}</p>
+  <div class="body">
+    <h3>{{ formation.titre }}</h3>
+    <p class="school">{{ formation.etablissement }}</p>
+    <p class="place">{{ formation.lieu }}</p>
+    <p class="status" [class.is-obtained]="obtained">
+      {{ obtained ? "Diplôme obtenu" : "Non obtenu" }}
+    </p>
+  </div>
+</article>

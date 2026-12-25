@@ -1,0 +1,58 @@
+@if (consent.visible()) {
+  <aside class="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-describedby="cookie-text">
+    <p class="cookie-kicker">Vie privée</p>
+    <h2 id="cookie-title" class="cookie-title">Ici, pas de traqueurs.</h2>
+
+    <p id="cookie-text" class="cookie-text">
+      @if (!hasChoice()) {
+        Ce site n'utilise ni cookie publicitaire ni mesure d'audience. Il garde seulement en mémoire votre thème
+        d'affichage et, si vous vous connectez à l'espace privé, votre session. Ces éléments sont nécessaires au
+        fonctionnement du site.
+      } @else {
+        Le stockage nécessaire (thème, session) est toujours actif. La mesure d'audience, elle, n'est lancée
+        que si vous l'acceptez.
+      }
+      <a routerLink="/confidentialite" class="cookie-link">Lire la politique de confidentialité</a>
+    </p>
+
+    @if (hasChoice() && showDetails()) {
+      <ul class="cookie-list">
+        <li class="cookie-row">
+          <div>
+            <strong>Nécessaires</strong>
+            <span>Thème, session, préférences de ce bandeau</span>
+          </div>
+          <span class="cookie-always">Toujours actifs</span>
+        </li>
+        <li class="cookie-row">
+          <div>
+            <strong>Mesure d'audience</strong>
+            <span>Statistiques de visite anonymisées</span>
+          </div>
+          <button
+            type="button"
+            class="switch"
+            role="switch"
+            [attr.aria-checked]="analyticsChoice()"
+            aria-label="Mesure d'audience"
+            (click)="toggleAnalytics()">
+            <span class="switch-knob"></span>
+          </button>
+        </li>
+      </ul>
+    }
+
+    <div class="cookie-actions">
+      @if (!hasChoice()) {
+        <button type="button" class="btn btn-solid" (click)="consent.acceptAll()">Compris</button>
+      } @else if (showDetails()) {
+        <button type="button" class="btn btn-solid" (click)="saveChoice()">Enregistrer mon choix</button>
+        <button type="button" class="btn" (click)="toggleDetails()">Retour</button>
+      } @else {
+        <button type="button" class="btn btn-solid" (click)="consent.acceptAll()">Tout accepter</button>
+        <button type="button" class="btn" (click)="consent.refuseAll()">Tout refuser</button>
+        <button type="button" class="btn btn-text" (click)="toggleDetails()">Personnaliser</button>
+      }
+    </div>
+  </aside>
+}

@@ -6,7 +6,17 @@
   box-shadow: none;
   border-radius: 0;
 }
-
+.brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.brand span {
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 2rem;
+}
 .dark-mode.navbar {
   background: radial-gradient(circle at top center, #10001f, #0d051a 80%);
   color: #f5f5f5;
@@ -38,9 +48,7 @@
 
 .logo-icon {
   font-size: 1.6rem;
-  background: linear-gradient(45deg, #0e0e98, #06b2e6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--accent);
   transition: transform 0.3s ease;
 }
 .logo-icon:hover {
@@ -56,7 +64,9 @@
 
 .nav-link {
   color: #333;
-  transition: color 0.3s ease, transform 0.2s ease;
+  transition:
+    color 0.3s ease,
+    transform 0.2s ease;
   text-decoration: none;
   position: relative;
 }
@@ -68,25 +78,23 @@
   bottom: -4px;
   width: 0%;
   height: 2px;
-  background: linear-gradient(45deg, #0e0e98, #06b2e6);
+  color: var(--accent);
   transition: all 0.3s ease;
   transform: translateX(-50%);
 }
 
 .nav-link:hover,
 .nav-link.active {
-  background: linear-gradient(90deg, #0e0e98, #06b2e6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transform: translateY(-1px);
+  color: var(--accent);
+  font-weight: bold;
 }
 
 .dark-mode .nav-link:hover,
 .dark-mode .nav-link.active {
-  background: linear-gradient(90deg, #06b2e6, #0e0e98);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transform: translateY(-1px);
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--accent);
 }
 
 .dark-mode .nav-link {
@@ -98,20 +106,21 @@
   display: flex;
   background: var(--bs-secondary-bg);
   border-radius: 30px;
-  padding: 2px;
+  padding: 1px;
   overflow: hidden;
   border: 1px solid var(--bs-border-color);
   .theme-option {
-    flex: 1;
     text-align: center;
-    padding: 2px 7px;
+    padding: 1px 7px;
     cursor: pointer;
     font-size: 1.2rem;
-    transition: background 0.3s, color 0.3s;
+    transition:
+      background 0.3s,
+      color 0.3s;
     border-radius: 30px;
     user-select: none;
     &.active {
-      background: linear-gradient(90deg, #0e0e98, #06b2e6);
+      background: var(--accent);
       color: white;
       display: flex;
       align-items: center;

@@ -1,152 +1,173 @@
 import {
   Component,
-  OnInit,
-  OnDestroy,
-  HostListener,
   ElementRef,
+  ViewChild,
   AfterViewInit,
+  OnDestroy,
+  OnInit,
 } from '@angular/core';
-import { ContactService } from '../_service/contact.service';
-import { Subscription } from 'rxjs';
-import { CommonModule, NgFor, NgIf } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
-  bootstrapArrowDownCircleFill,
   bootstrapArrowUpShort,
   bootstrapPrinterFill,
 } from '@ng-icons/bootstrap-icons';
-import { Title } from '@angular/platform-browser';
+import { ContactService } from '../_service/contact.service';
+import { SeoService } from '../_service/seo.service';
+
+interface LegalSection {
+  id: string;
+  label: string;
+}
 
 @Component({
   selector: 'app-mentions-legales',
   standalone: true,
-  imports: [NgFor, NgIf, FormsModule, CommonModule, NgIcon],
+  imports: [NgFor, NgIf, FormsModule, NgIcon],
   templateUrl: './mentions-legales.component.html',
   styleUrls: ['./mentions-legales.component.css'],
   providers: [
     provideIcons({
       bootstrapPrinterFill,
       bootstrapArrowUpShort,
-      bootstrapArrowDownCircleFill,
     }),
   ],
 })
-export class MentionsLegalesComponent
-  implements OnInit, AfterViewInit, OnDestroy
-{
+export class MentionsLegalesComponent implements AfterViewInit, OnDestroy, OnInit {
+  readonly sections: LegalSection[] = [
+    { id: 'identite', label: "Identité de l'entreprise" },
+    { id: 'coordonnees', label: 'Coordonnées' },
+    { id: 'immatriculation', label: "Numéros d'immatriculation" },
+    { id: 'activite', label: 'Activités' },
+    { id: 'publication', label: 'Direction de publication' },
+    { id: 'hebergement', label: 'Hébergement du site' },
+    { id: 'propriete', label: 'Propriété intellectuelle' },
+    { id: 'conditions', label: "Conditions d'utilisation" },
+    { id: 'donnees', label: 'Protection des données' },
+    { id: 'litiges', label: 'Litiges' },
+    { id: 'contact', label: 'Contact' },
+  ];
+
+  readonly lastUpdate = '3 novembre 2025';
+  readonly maxLength = 500;
+
+  // Formulaire
   name = '';
   email = '';
   subject = '';
   message = '';
+  consent = false;
   isSending = false;
+  submitted = false;
   successMessage = '';
   errorMessage = '';
-  activeSection = '';
-  charCount = 0;
 
+  // Navigation
+  activeSection = 'identite';
+  showBackToTop = false;
+
+  @ViewChild('pageHead') pageHead?: ElementRef<HTMLElement>;
+
+  private sectionObserver?: IntersectionObserver;
+  private headObserver?: IntersectionObserver;
   private subscriptions: Subscription[] = [];
 
-  constructor(private contactService: ContactService, private titleService: Title, private el: ElementRef) {
-    this.titleService.setTitle('Mentions Légales - Portfolio de Jester CESAR');
-  }
-
-  getLabel(id: string) {
-    const map: any = {
-      identite: "Identité de l'entreprise",
-      coordonnees: 'Coordonnées',
-      immatriculation: "Numéros d'immatriculation",
-      activite: 'Activités',
-      publication: 'Direction de publication',
-      hebergement: 'Hébergement du site',
-      propriete: 'Propriété intellectuelle',
-      conditions: "Conditions d'utilisation",
-      donnees: 'Protection des données',
-      litiges: 'Litiges',
-      contact: 'Contact',
-    };
-    return map[id] || id;
-  }
+  constructor(
+    private contactService: ContactService,
+    private seo: SeoService,
+    private el: ElementRef<HTMLElement>
+  ) {}
 
   ngOnInit(): void {
-    this.checkActiveSection();
+    this.seo.update({
+      title: 'Mentions Légales - Portfolio de Jester CESAR',
+      description: "Découvrez les mentions légales du portfolio de Jester CESAR, incluant l'identité, les coordonnées et la protection des données.",
+    });
+  }
+
+  get charCount(): number {
+    return this.message.length;
   }
 
   ngAfterViewInit(): void {
-    const observer = new IntersectionObserver(
+    this.sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const id = entry.target.getAttribute('id') || '';
           if (entry.isIntersecting) {
-            this.activeSection = id;
+            this.activeSection = entry.target.getAttribute('id') || '';
           }
         });
       },
       { root: null, rootMargin: '-120px 0px -60% 0px', threshold: 0.15 }
     );
-    const sections: NodeListOf<HTMLElement> =
-      this.el.nativeElement.querySelectorAll('section[id]');
-    sections.forEach((s) => observer.observe(s));
+    this.el.nativeElement
+      .querySelectorAll<HTMLElement>('section[id]')
+      .forEach((s) => this.sectionObserver!.observe(s));
+
+    if (this.pageHead) {
+      this.headObserver = new IntersectionObserver(
+        ([entry]) => {
+          this.showBackToTop = !entry.isIntersecting;
+        },
+        { threshold: 0 }
+      );
+      this.headObserver.observe(this.pageHead.nativeElement);
+    }
   }
 
   ngOnDestroy(): void {
+    this.sectionObserver?.disconnect();
+    this.headObserver?.disconnect();
     this.subscriptions.forEach((s) => s.unsubscribe());
   }
 
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    this.checkActiveSection();
+  private scrollBehavior(): ScrollBehavior {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth';
   }
 
-  private checkActiveSection() {
-    const sections: NodeListOf<HTMLElement> =
-      document.querySelectorAll('section[id]');
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    sections.forEach((section) => {
-      const rectTop = section.offsetTop - 120;
-      const rectHeight = section.offsetHeight;
-      const id = section.getAttribute('id') || '';
-      if (scrollTop >= rectTop && scrollTop < rectTop + rectHeight) {
-        this.activeSection = id;
-      }
-    });
-  }
-
-  scrollToSection(sectionId: string) {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  scrollToSection(sectionId: string): void {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: this.scrollBehavior(), block: 'start' });
       this.activeSection = sectionId;
     }
   }
 
-  scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: this.scrollBehavior() });
   }
 
-  scrollToBottom() {}
-
-  printPage() {
+  printPage(): void {
     window.print();
   }
 
-  handleMessageInput(e: Event) {
-    const value = (e.target as HTMLTextAreaElement).value || '';
-    this.charCount = value.length;
+  isValidEmail(value: string): boolean {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
   }
 
-  onSubmit(event: Event) {
-    event.preventDefault();
+  onSubmit(): void {
+    this.submitted = true;
+    this.successMessage = '';
+    this.errorMessage = '';
 
-    if (!this.name || !this.email || !this.subject || !this.message) {
-      this.errorMessage = 'Tous les champs sont obligatoires.';
-      this.successMessage = '';
+    const valid =
+      this.name.trim() &&
+      this.isValidEmail(this.email) &&
+      this.subject &&
+      this.message.trim() &&
+      this.consent;
+
+    if (!valid) {
+      this.errorMessage =
+        'Vérifiez les champs signalés avant d’envoyer votre demande.';
       return;
     }
 
     this.isSending = true;
-    this.successMessage = '';
-    this.errorMessage = '';
 
     const sub = this.contactService
       .sendMessageViaML({
@@ -157,16 +178,17 @@ export class MentionsLegalesComponent
       })
       .subscribe({
         next: () => {
-          this.successMessage = '✅ Message envoyé avec succès !';
+          this.successMessage = 'Message envoyé avec succès.';
           this.isSending = false;
+          this.submitted = false;
           this.name = '';
           this.email = '';
           this.subject = '';
           this.message = '';
-          this.charCount = 0;
+          this.consent = false;
         },
         error: () => {
-          this.errorMessage = '❌ Erreur lors de l’envoi du message.';
+          this.errorMessage = 'Erreur lors de l’envoi du message. Veuillez réessayer.';
           this.isSending = false;
         },
       });

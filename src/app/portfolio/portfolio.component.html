@@ -1,7 +1,7 @@
 <section class="portfolio-section container py-5">
   <!-- Header -->
-  <div class="text-center mb-5 fade-in">
-    <h1 class="gradient-text fw-bold mb-3">Mes Projets</h1>
+  <div class="page-head mb-5 fade-in">
+    <h1>Mes Projets</h1>
     <p class="projet-modern">
       Découvrez une sélection de projets conçus avec passion, combinant design,
       performance et innovation.
@@ -11,7 +11,7 @@
   <!-- Filtres modernes -->
   <div class="filters-container mb-4 fade-in-delay">
     <button
-      class="btn btn-glass me-2 mb-2"
+      class="btn primary me-2 mb-2"
       (click)="isCollapsed = !isCollapsed"
     >
       <ng-icon
@@ -21,7 +21,7 @@
       ></ng-icon>
     </button>
     <button
-      class="btn btn-outline-light mb-2"
+      class="btn btn-reset mb-2"
       (click)="ResetFilter()"
       *ngIf="filtering"
     >

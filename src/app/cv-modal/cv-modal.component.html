@@ -1,10 +1,26 @@
-<div
-  class="cv-card shadow-lg p-4 mb-4 rounded-4 position-relative overflow-hidden"
->
-  <div class="cv-card-bg"></div>
+<article class="entry">
+  <p class="period">{{ year }}</p>
+  <div class="body">
+    <div class="title-row">
+      <h3>{{ project.nom }}</h3>
+      <span class="status" *ngIf="project.where === 'En cours'">En cours</span>
+    </div>
 
-  <div class="cv-card-content position-relative">
-    <h3 class="fw-bold gradient-text mb-3">{{ project.titre }}</h3>
-    <p class="mb-3">{{ project.description }}</p>
+    <p class="desc">{{ project.description }}</p>
+
+    <ul class="stack" *ngIf="project.tags?.length">
+      <li *ngFor="let tag of project.tags">{{ tagLabel(tag) }}</li>
+    </ul>
+
+    <a
+      *ngIf="project.projectLink"
+      class="link"
+      [href]="project.projectLink"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Voir sur {{ project.where }}
+      <span aria-hidden="true">↗</span>
+    </a>
   </div>
-</div>
+</article>

@@ -1,30 +1,18 @@
 import { Component, ElementRef, OnInit, Renderer2, AfterViewInit, OnDestroy } from '@angular/core';
-import { Title } from '@angular/platform-browser';
 import { ProjectsService } from '../_service/projects.service';
 import { Project } from '../_models/Project';
 import { NgbCarousel, NgbSlide } from '@ng-bootstrap/ng-bootstrap';
 import { NgFor } from '@angular/common';
 import { ThemeService } from '../_service/theme.service';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import { bootstrapBriefcaseFill, bootstrapCheck2Circle, bootstrapFileEarmarkFill, bootstrapFloppy2Fill, bootstrapRocketTakeoff, bootstrapStopwatch } from '@ng-icons/bootstrap-icons';
 import { Subscription } from 'rxjs';
 import { RevealDirective } from '../reveal.directive';
+import { SeoService } from '../_service/seo.service';
 
 @Component({
   selector: 'app-home',
-  imports: [NgbCarousel, NgFor, NgbSlide, NgIcon, RevealDirective],
+  imports: [NgbCarousel, NgFor, NgbSlide, RevealDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
-  providers: [
-    provideIcons({
-      bootstrapRocketTakeoff,
-      bootstrapStopwatch,
-      bootstrapBriefcaseFill,
-      bootstrapFileEarmarkFill,
-      bootstrapFloppy2Fill,
-      bootstrapCheck2Circle
-    }),
-  ],
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   featuredProjects = {} as Project;
@@ -61,14 +49,12 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   //private isVisible = true;
 
   constructor(
-    private titleService: Title,
+    private seo: SeoService,
     private renderer: Renderer2,
     private projectsService: ProjectsService,
     public themeService: ThemeService,
     private el: ElementRef
-  ) {
-    this.titleService.setTitle('Accueil - Portfolio de Jester CESAR');
-  }
+  ) {}
   ngOnDestroy(): void {
     if (this.animationFrameId) {
       cancelAnimationFrame(this.animationFrameId);
@@ -167,6 +153,10 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     this.featuredProjects = this.projectsService.GetLastProject();
+    this.seo.update({
+      title: 'Accueil - Portfolio de Jester CESAR',
+      description: "Bienvenue sur le portfolio de Jester CESAR, développeur web et passionné par la création d'interfaces élégantes et d'applications web performantes.",
+    });
     
     // Arrêter l'animation quand on quitte la page
     //window.addEventListener('visibilitychange', this.handleVisibilityChange);

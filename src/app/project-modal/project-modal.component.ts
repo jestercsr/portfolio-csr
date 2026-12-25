@@ -4,12 +4,14 @@ import { Project } from '../_models/Project';
 import { NgFor, NgIf, NgTemplateOutlet } from '@angular/common';
 import { SafePipe } from '../pipes/safe.pipe';
 import { GithubCodeService } from '../_service/github-code.service';
+import { highlight, languageLabel, Token } from '../_models/CodeHighlight';
 
 @Component({
   selector: 'app-project-modal',
   imports: [NgbCarousel, NgbSlide, NgFor, NgIf, SafePipe, NgTemplateOutlet],
   templateUrl: './project-modal.component.html',
-  styleUrl: './project-modal.component.css'
+  styleUrls: ['./project-modal.component.css', '../styles/vscode-theme.css'],
+  standalone: true
 })
 export class ProjectModalComponent implements OnInit {
   project = {} as Project;
@@ -18,6 +20,14 @@ export class ProjectModalComponent implements OnInit {
   selectedFile: any;
   fileContent = '';
   fileTree: any[] = [];
+
+  lines: Token[][] = [];
+  languageName = '';
+  activeLine = 1;
+  isLoadingFile = false;
+  treeError = '';
+  fileError = '';
+  copied = false;
 
   constructor(public activeModal: NgbModal, private github: GithubCodeService) {}
 
@@ -38,17 +48,22 @@ export class ProjectModalComponent implements OnInit {
   private loadRepo() {
     const [owner, repo] = this.extractRepoInfo();
 
-    this.github.getRepoTree(owner, repo).subscribe(res => {
-      const blobs = res.tree.filter(
-        (f: any) =>
-          f.type === 'blob' &&
-          /\.(ts|tsx|js|jsx|html|css|json)$/.test(f.path)
-      );
+    this.github.getRepoTree(owner, repo).subscribe({
+      next: res => {
+        const blobs = (res.tree ?? []).filter(
+          (f: any) =>
+            f.type === 'blob' &&
+            /\.(ts|tsx|js|jsx|html|css|json)$/.test(f.path)
+        );
 
-      this.fileTree = this.buildFileTree(blobs);
-      const firstFile = this.findFirstFile(this.fileTree);
-      if (firstFile) {
-        this.selectFile(firstFile);
+        this.fileTree = this.buildFileTree(blobs);
+        const firstFile = this.findFirstFile(this.fileTree);
+        if (firstFile) {
+          this.selectFile(firstFile);
+        }
+      },
+      error: () => {
+        this.treeError = 'Impossible de charger les fichiers du projet.';
       }
     });
   }
@@ -176,30 +191,51 @@ export class ProjectModalComponent implements OnInit {
     return { icon: 'material-icon-theme:document' };
   }
 
-  editorOptions = {
-    theme: 'vs-dark',
-    language: 'typescript', // tu peux changer dynamiquement selon l'extension
-    readOnly: true,
-    automaticLayout: true,
-    minimap: { enabled: false },
-    scrollBeyondLastLine: false
-  };
-
   selectFile(file: any) {
     this.selectedFile = file;
+    this.isLoadingFile = true;
+    this.fileError = '';
     const [owner, repo] = this.extractRepoInfo();
 
-    this.github.getFileContent(owner, repo, file.path).subscribe(res => {
-      this.fileContent = atob(res.content);
-
-      // détecte le langage selon extension
-      if (file.name.endsWith('.ts')) this.editorOptions = {...this.editorOptions, language: 'typescript'};
-      else if (file.name.endsWith('.tsx')) this.editorOptions = {...this.editorOptions, language: 'typescript'};
-      else if (file.name.endsWith('.js')) this.editorOptions = {...this.editorOptions, language: 'javascript'};
-      else if (file.name.endsWith('.jsx')) this.editorOptions = {...this.editorOptions, language: 'javascript'};
-      else if (file.name.endsWith('.html')) this.editorOptions = {...this.editorOptions, language: 'html'};
-      else if (file.name.endsWith('.css')) this.editorOptions = {...this.editorOptions, language: 'css'};
+    this.github.getFileContent(owner, repo, file.path).subscribe({
+      next: res => {
+        this.fileContent = this.decodeBase64(res.content ?? '');
+        this.lines = highlight(this.fileContent, file.name);
+        this.languageName = languageLabel(file.name);
+        this.activeLine = 1;
+        this.isLoadingFile = false;
+      },
+      error: () => {
+        this.isLoadingFile = false;
+        this.fileError = 'Impossible de charger ce fichier.';
+      }
     });
+  }
+
+  private decodeBase64(b64: string): string {
+    const binary = atob(b64.replace(/\s/g, ''));
+    const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  get breadcrumb(): string[] {
+    return this.selectedFile ? this.selectedFile.path.split('/') : [];
+  }
+
+  setActiveLine(n: number) {
+    this.activeLine = n;
+  }
+
+  async copyCode() {
+    try {
+      await navigator.clipboard.writeText(this.fileContent);
+      this.copied = true;
+      setTimeout(() => (this.copied = false), 1600);
+    } catch {}
+  }
+
+  trackByIndex(index: number) {
+    return index;
   }
 
   private extractRepoInfo(): [string, string] {

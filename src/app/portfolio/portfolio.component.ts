@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Title } from '@angular/platform-browser';
 import { ProjectCardComponent } from '../project-card/project-card.component';
 import { Project } from '../_models/Project';
 import { CommonModule, NgFor } from '@angular/common';
@@ -12,6 +11,7 @@ import { Tag } from '../_models/Tag';
 import { FormsModule } from '@angular/forms';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { bootstrapFilter } from '@ng-icons/bootstrap-icons';
+import { SeoService } from '../_service/seo.service';
 
 type TagKey = keyof typeof Tag;
 @Component({
@@ -54,15 +54,18 @@ export class PortfolioComponent implements OnInit {
   filtering: boolean = false;
 
   constructor(
-    private titleService: Title,
     private projectsService: ProjectsService,
+    private seo: SeoService,
     config: NgbCollapseConfig
   ) {
-    this.titleService.setTitle('Projets - Portfolio de Jester CESAR');
     config.animation = true;
   }
   ngOnInit(): void {
     this.projects = this.projectsService.GetProjects();
+    this.seo.update({
+      title: 'Projets - Portfolio de Jester CESAR',
+      description: 'Découvrez mes projets web, applications et services numériques, avec des designs modernes et des fonctionnalités avancées.',
+    });
   }
   Filter() {
     let filterTag: Tag[] = [];

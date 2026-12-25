@@ -1,15 +1,13 @@
-<section class="templates-hero text-center py-5">
-  <div class="container position-relative z-1">
-    <h1 class="fw-bold gradient-text mb-3 fade-in">Mes Templates</h1>
+<section class="templates-hero container py-5">
+  <div class="page-head mb-5 fade-in">
+    <h1>Mes Templates</h1>
     <p class="projet-modern fade-in-delay">
       Découvrez une collection de templates modernes conçus avec passion et
       performance.
     </p>
   </div>
-</section>
 
-<section class="py-5 templates-section">
-  <div class="container">
+  <div class="mb-4 templates-section container">
     <div class="row g-4">
       <div class="col-md-6 col-lg-4" *ngFor="let template of templates">
         <div
@@ -25,7 +23,7 @@
               class="template-overlay d-flex justify-content-center align-items-center"
             >
               <button
-                class="btn btn-glass"
+                class="btn primary"
                 (click)="OpenProjectModal(template)"
               >
                 Voir plus

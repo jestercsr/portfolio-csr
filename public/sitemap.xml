@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://portfolio-jester-cesar.vercel.app/</loc><lastmod>2025-01-15</lastmod><priority>1.0</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/portfolio</loc><lastmod>2025-01-15</lastmod><priority>0.9</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/tarif</loc><lastmod>2025-11-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/contact</loc><lastmod>2025-01-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/cv</loc><lastmod>2025-01-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/mentions-legales</loc><lastmod>2025-06-11</lastmod><priority>0.2</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/confidentialite</loc><lastmod>2026-12-01</lastmod><priority>0.2</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/portfolio/anime-one</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/portfolio/nova-erp</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/portfolio/association-saint-raphael</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/portfolio/e-commerce</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/portfolio/portfolio</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/faq</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/blog</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/blog/reinitialisation-mot-de-passe-securisee</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/blog/verifier-un-jwt-cote-api</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://portfolio-jester-cesar.vercel.app/blog/generateur-de-devis-modulable-angular</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+</urlset>

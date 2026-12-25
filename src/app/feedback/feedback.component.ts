@@ -44,8 +44,14 @@ export class FeedbackComponent implements OnInit, OnDestroy {
     }
   }
 
+  hasError(field: string, error: string): boolean {
+    const control = this.feedbackForm.get(field);
+    return !!control && control.touched && control.hasError(error);
+  }
+
   submitFeedback(): void {
     if (this.feedbackForm.invalid) {
+      this.feedbackForm.markAllAsTouched();
       return;
     }
 

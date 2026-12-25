@@ -1,0 +1,120 @@
+<main class="page-wrap">
+  <header class="head">
+    <p class="kicker">Informations légales</p>
+    <h1 class="title">Politique de confidentialité</h1>
+    <p class="lead">Ce site collecte le strict nécessaire. Voici quelles données, pourquoi, pour combien de temps, et comment les faire supprimer.</p>
+    <p class="updated">Dernière mise à jour : {{ lastUpdate }}</p>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Sur cette page">
+      <p class="toc-title">Sur cette page</p>
+      <ul>
+        <li *ngFor="let s of sections">
+          <a [href]="'#' + s.id" (click)="$event.preventDefault(); scrollTo(s.id)">{{ s.label }}</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="content">
+      <section id="responsable">
+        <h2>Responsable du traitement</h2>
+        <p>
+          Le responsable du traitement est Jester CESAR, développeur web freelance
+          (SIREN 992 596 338), 10 Rue de Varennes, 95190 Goussainville, France.
+          Contact : <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>.
+        </p>
+        <p>Voir aussi les <a href="/mentions-legales">mentions légales</a>.</p>
+      </section>
+
+      <section id="donnees">
+        <h2>Données collectées</h2>
+        <p>Je ne collecte des données personnelles que lorsque vous utilisez l'une des fonctions ci-dessous. Aucune donnée n'est vendue ni utilisée pour de la publicité.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Données collectées, finalités, bases légales et durées de conservation</caption>
+            <thead>
+              <tr>
+                <th scope="col">Source</th>
+                <th scope="col">Données</th>
+                <th scope="col">Finalité</th>
+                <th scope="col">Base légale</th>
+                <th scope="col">Conservation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of rows">
+                <th scope="row" data-label="Source">{{ r.source }}</th>
+                <td data-label="Données">{{ r.donnees }}</td>
+                <td data-label="Finalité">{{ r.finalite }}</td>
+                <td data-label="Base légale">{{ r.base }}</td>
+                <td data-label="Conservation">{{ r.duree }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Les champs marqués comme facultatifs (par exemple l'e-mail du formulaire d'avis) peuvent rester vides.</p>
+      </section>
+
+      <section id="destinataires">
+        <h2>Destinataires et hébergement</h2>
+        <p>Vos données sont accessibles uniquement à moi-même. Elles sont traitées par des prestataires techniques :</p>
+        <ul>
+          <li><strong>Vercel</strong> héberge le site et les fonctions serveur.</li>
+          <li><strong>MongoDB</strong> héberge la base de données (comptes, avis).</li>
+          <li><strong>Un service d'envoi d'e-mails</strong> (SMTP) transmet les messages du formulaire de contact et les e-mails de réinitialisation de mot de passe.</li>
+        </ul>
+        <p>
+          Certains de ces prestataires peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis.
+          Dans ce cas, le transfert s'appuie sur les garanties prévues par le RGPD (clauses contractuelles types ou décision d'adéquation).
+        </p>
+      </section>
+
+      <section id="stockage">
+        <h2>Cookies et stockage local</h2>
+        <p>Ce site n'utilise <strong>aucun cookie publicitaire ni outil de mesure d'audience</strong>. Il enregistre uniquement, dans votre navigateur :</p>
+        <ul>
+          <li>votre préférence d'affichage (thème clair, sombre ou système) ;</li>
+          <li>si vous vous connectez à l'espace privé, un jeton de session et votre nom, pour vous garder connecté.</li>
+        </ul>
+        <p>Ces éléments sont strictement nécessaires au fonctionnement du site et ne demandent donc pas de consentement. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur ou en vous déconnectant.</p>
+      </section>
+
+      <section id="securite">
+        <h2>Sécurité</h2>
+        <ul>
+          <li>Les mots de passe sont chiffrés de façon irréversible : je ne peux pas les lire.</li>
+          <li>Les liens de réinitialisation expirent après 30 minutes, ne servent qu'une fois et ne sont jamais stockés en clair.</li>
+          <li>L'accès aux avis et aux données est réservé à un compte authentifié.</li>
+          <li>Les échanges avec le site sont chiffrés (HTTPS).</li>
+        </ul>
+      </section>
+
+      <section id="droits">
+        <h2>Vos droits</h2>
+        <p>Conformément au RGPD, vous pouvez à tout moment :</p>
+        <ul>
+          <li>accéder à vos données et en obtenir une copie ;</li>
+          <li>les faire rectifier ou effacer ;</li>
+          <li>limiter leur traitement ou vous y opposer ;</li>
+          <li>demander leur portabilité.</li>
+        </ul>
+        <p>
+          Écrivez-moi à <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a> en précisant l'adresse e-mail concernée.
+          Je réponds dans un délai d'un mois. Une pièce d'identité peut être demandée en cas de doute sur votre identité.
+        </p>
+        <p>
+          Si vous estimez que vos droits ne sont pas respectés, vous pouvez déposer une réclamation auprès de la
+          <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">CNIL</a>.
+        </p>
+      </section>
+
+      <section id="modifications">
+        <h2>Modifications</h2>
+        <p>Cette politique peut évoluer, par exemple si j'ajoute un outil de mesure d'audience. La date de dernière mise à jour figure en haut de la page.</p>
+      </section>
+    </div>
+  </div>
+</main>

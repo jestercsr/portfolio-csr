@@ -1,6 +1,6 @@
 <div class="modern-modal p-3">
   <div class="modal-header border-0">
-    <h5 class="modal-title fw-bold gradient-text">Obtenir un devis — {{ offer?.type }}</h5>
+    <h5 class="modal-title fw-bold gradient-text">Obtenir un devis — {{ offer.type }}</h5>
     <button
       type="button"
       class="btn-close"
@@ -11,7 +11,7 @@
   <div class="modal-body">
     <div class="row gy-3">
       <!-- Colonne d'édition -->
-      <div class="col-md-5">
+      <div class="col-edit">
         <div class="d-flex justify-content-between align-middle">
             <h6 class="fw-bold">Informations client</h6>
             <div (click)="printPDF()"><ng-icon name="bootstrapPrinterFill" /></div>
@@ -25,6 +25,14 @@
           />
         </div>
         <div class="mb-2">
+          <label class="form-label small">Adresse</label>
+          <input
+            class="form-control"
+            [(ngModel)]="client.address"
+            placeholder="Adresse"
+          />
+        </div>
+        <div class="mb-2">
           <label class="form-label small">Email</label>
           <input
             class="form-control"
@@ -32,13 +40,133 @@
             placeholder="email@exemple.com"
           />
         </div>
-        <div class="mb-2">
-          <label class="form-label small">Adresse</label>
+
+        <!-- ---- Options modulables ---- -->
+        <hr />
+        <h6 class="fw-bold mb-2">Options du devis</h6>
+ 
+        <!-- Délai -->
+        <div class="mb-3" *ngIf="offer?.delays?.length">
+          <label class="form-label small">Délai souhaité</label>
+          <select class="form-select" [(ngModel)]="selectedDelayIndex">
+            <option *ngFor="let tier of offer.delays; let i = index" [ngValue]="i">
+              {{ tier.label }} — {{ tier.price | number }} €
+            </option>
+          </select>
+        </div>
+ 
+        <!-- Nombre de jours (tarifs "/jour") -->
+        <div class="mb-3" *ngIf="offer?.unit === 'jour'">
+          <label class="form-label small">Nombre de jours</label>
+          <input type="number" class="form-control" [(ngModel)]="jours" min="1" />
+        </div>
+
+        <!-- Prix personnalisé (fourchette / sur devis) -->
+        <div class="mb-3" *ngIf="offer?.rangeOptions?.length">
+          <label class="form-label small d-block">
+            Base : {{ offer.rangeMin | number }} € — options ci-dessous
+            <span class="projet-modern" *ngIf="offer.rangeMax">(indicatif, jusqu'à ~{{ offer.rangeMax | number }} € selon combinaison)</span>
+          </label>
+          <p class="small projet-modern mb-3" *ngIf="offer.baseDescription">{{ offer.baseDescription }}</p>
+ 
+          <div *ngFor="let opt of offer.rangeOptions; let i = index" class="mb-2">
+            <h6 class="small fw-bold mt-3 mb-2 option-group" *ngIf="showGroupHeading(i)">{{ opt.group }}</h6>
+            <ng-container [ngSwitch]="opt.type">
+ 
+              <div *ngSwitchCase="'checkbox'" class="form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [id]="opt.id"
+                  [checked]="isRangeChecked(opt.id)"
+                  (change)="toggleRangeCheckbox(opt.id)"
+                />
+                <label class="form-check-label small" [for]="opt.id">
+                  {{ opt.label }} <span class="projet-modern">(+{{ opt.price | number }} €)</span>
+                </label>
+              </div>
+ 
+              <div *ngSwitchCase="'select'">
+                <label class="form-label small">{{ opt.label }}</label>
+                <select
+                  class="form-select"
+                  [ngModel]="getRangeSelectIndex(opt.id)"
+                  (ngModelChange)="setRangeSelect(opt.id, $event)"
+                  [ngModelOptions]="{ standalone: true }"
+                >
+                  <option *ngFor="let choice of opt.choices; let i = index" [ngValue]="i">
+                    {{ choice.label }}{{ choice.price ? ' (+' + (choice.price | number) + ' €)' : '' }}
+                  </option>
+                </select>
+              </div>
+ 
+              <div *ngSwitchCase="'stepper'">
+                <label class="form-label small">{{ opt.label }} — {{ getRangeStepperCount(opt.id) }} × {{ opt.unitPrice }} €</label>
+                <div class="d-flex align-items-center gap-2">
+                  <button class="btn btn-outline-secondary btn-sm" (click)="decRangeStepper(opt)">−</button>
+                  <span>{{ getRangeStepperCount(opt.id) }}</span>
+                  <button
+                    class="btn btn-outline-secondary btn-sm"
+                    (click)="incRangeStepper(opt)"
+                    [disabled]="getRangeStepperCount(opt.id) >= (opt.max || 0)"
+                  >+</button>
+                  <span class="small projet-modern">max +{{ opt.max }}</span>
+                </div>
+              </div>
+ 
+            </ng-container>
+          </div>
+        </div>
+
+        <div class="mb-3" *ngIf="!offer?.rangeOptions?.length && (offer?.unit === 'custom' || offer?.unit === 'range')">
+          <label class="form-label small">
+            Prix estimé
+            <span *ngIf="offer?.unit === 'range'">(entre {{ offer.rangeMin | number }} € et {{ offer.rangeMax | number }} €)</span>
+            <span *ngIf="offer?.unit === 'custom'">(à partir de {{ offer.rangeMin | number }} €)</span>
+          </label>
           <input
+            type="number"
             class="form-control"
-            [(ngModel)]="client.address"
-            placeholder="Adresse"
+            [(ngModel)]="customPrice"
+            [min]="offer.rangeMin || null"
+            [max]="offer.rangeMax || null"
           />
+        </div>
+
+        <!-- Pages supplémentaires -->
+        <div class="mb-3" *ngIf="offer?.pages as pagesConf">
+          <label class="form-label small">
+            Pages ({{ pagesConf.included }} incluses, +{{ extraPages }} supplémentaire(s))
+          </label>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary btn-sm" (click)="decPages()">−</button>
+            <span>{{ extraPages }}</span>
+            <button class="btn btn-outline-secondary btn-sm" (click)="incPages()" [disabled]="extraPages >= pagesConf.maxExtra">+</button>
+            <span class="small ms-2">max +{{ pagesConf.maxExtra }} ({{ pagesConf.pricePerExtra }} €/page)</span>
+          </div>
+        </div>
+
+        <!-- Tickets supplémentaires -->
+        <div class="mb-3" *ngIf="offer?.tickets as ticketsConf">
+          <label class="form-label small">
+            Tickets de maintenance ({{ ticketsConf.included }} inclus, +{{ extraTickets }} supplémentaire(s))
+          </label>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary btn-sm" (click)="decTickets()">−</button>
+            <span>{{ extraTickets }}</span>
+            <button class="btn btn-outline-secondary btn-sm" (click)="incTickets()" [disabled]="extraTickets >= ticketsConf.maxExtra">+</button>
+            <span class="small ms-2">max +{{ ticketsConf.maxExtra }} ({{ ticketsConf.pricePerExtra }} €/ticket)</span>
+          </div>
+        </div>
+ 
+        <!-- Promotion — applicable à toutes les offres -->
+        <div class="mb-3">
+          <label class="form-label small">Promotion</label>
+          <select class="form-select" [(ngModel)]="promo">
+            <option value="none">{{ promoLabels['none'] }}</option>
+            <option value="nouveau">{{ promoLabels['nouveau'] }}</option>
+            <option value="micro">{{ promoLabels['micro'] }}</option>
+          </select>
         </div>
 
         <h6 class="fw-bold mt-3">Message / précisions</h6>
@@ -49,108 +177,105 @@
         ></textarea>
 
         <div class="d-flex gap-2 mt-3">
-          <button class="btn btn-glass" (click)="downloadPDF()">
+          <button class="btn primary" (click)="downloadPDF()">
             Télécharger PDF
           </button>
-          <button class="btn btn-outline-secondary" (click)="close()">
+          <button class="btn btn-outline-modern" (click)="close()">
             Fermer
           </button>
         </div>
       </div>
 
       <!-- Colonne aperçu facture (prête à l'impression) -->
-      <div class="col-md-7">
+      <div class="col-apercu">
         <div
           id="invoice-preview"
           class="invoice-preview border p-4 rounded shadow-sm"
         >
           <!-- Header -->
-          <div class="row">
+          <div class="row padding-2">
             <div class="col-7">
-              <h3 class="fw-bold mb-1">{{ provider.company }}</h3>
-              <div class="projet-modern small">{{ provider.addressLine1 }}</div>
-              <div class="projet-modern small">{{ provider.addressLine2 }}</div>
-              <div class="projet-modern small">SIRET : {{ provider.siret }}</div>
+              <img src="/favicon.ico" alt="Logo">
             </div>
 
-            <div class="col-5 text-end">
-              <div class="small">Email : {{ provider.email }}</div>
-              <div class="small">Tel : {{ provider.phone }}</div>
+            <div class="col-5 text-end mb-1">
+              <h3 class="fw-bold border text-center">FACTURE</h3>
+              <div class="small fw-bold">Réference : {{ invoiceNumber }}</div>
+              <div class="small">Version 1.0</div>
               <div class="small">Date : {{ today | date : "dd/MM/yyyy" }}</div>
             </div>
+          </div>
+
+          <div class="col-7">
+            <h3 class="fw-bold">{{ provider.company }}</h3>
+            <div class="small">{{ provider.addressLine1 }}</div>
+            <div class="small">{{ provider.addressLine2 }}</div>
+            <div class="small">Email : {{ provider.email }}</div>
+            <div class="small">Tel : {{ provider.phone }}</div>
           </div>
 
           <hr class="my-3" />
 
           <!-- Bill to -->
-          <div class="mb-3">
-            <h5 class="fw-semibold">Facturé à :</h5>
-            <div>{{ client.name || "—" }}</div>
-            <div class="projet-modern small">{{ client.address }}</div>
-            <div class="projet-modern small">{{ client.email }}</div>
-          </div>
-
-          <!-- Invoice number -->
-          <div
-            class="d-flex justify-content-between py-2 facture rounded px-3 mb-3"
-          >
-            <span class="fw-semibold">N° de facture</span>
-            <span class="fw-bold">{{ invoiceNumber }}</span>
+          <div class="mb-3 text-end">
+            <h3 class="fw-semibold">Client :</h3>
+            <h5>{{ client.name || "—" }}</h5>
+            <div class="small">{{ client.address }}</div>
+            <div class="small">{{ client.email }}</div>
           </div>
 
           <!-- Services -->
           <table class="table-invoice align-middle mt-3">
             <thead>
-              <tr>
-                <th>Service</th>
-                <th class="text-end">Prix</th>
-              </tr>
+              <tr><th>Service</th><th class="text-end">Prix</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>
-                  <div class="fw-bold">{{ offer?.type }}</div>
-                  <small class="projet-modern d-block">
-                    {{ offer?.details?.slice(0, 5).join(", ") }}
-                  </small>
-                </td>
-                <td class="text-end fw-semibold">{{ offer?.prix }} €</td>
+              <tr *ngFor="let line of breakdown">
+                <td>{{ line.label }}</td>
+                <td class="text-end fw-semibold">{{ line.amount | number:'1.2-2' }} €</td>
+              </tr>
+              <tr *ngIf="promo !== 'none'">
+                <td>Remise — {{ promoLabels[promo] }}</td>
+                <td class="text-end fw-semibold">{{ promoAmount | number:'1.2-2' }} €</td>
               </tr>
             </tbody>
           </table>
 
           <!-- Totals -->
-          <div class="d-flex justify-content-end mt-3">
-            <table class="table-invoice table-sm w-50">
-              <tbody>
-                <tr>
-                  <td class="text-end">Sous-total :</td>
-                  <td class="text-end">{{ subtotal }} €</td>
-                </tr>
-                <tr>
-                  <td class="text-end">TVA ({{ tva }}%) :</td>
-                  <td class="text-end">
-                    {{ (subtotal * tva) / 100 | number : "1.2-2" }} €
-                  </td>
-                </tr>
-                <tr class="fw-bold border-top">
-                  <td class="text-end">Total TTC :</td>
-                  <td class="text-end fs-5">
-                    {{ total | number : "1.2-2" }} €
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="row mt-3 padding-2">
+            <div class="col-5">
+              <h5>Informations complémentaires :</h5>
+              <div class="projet-modern small">{{ message }}</div>
+            </div>
+            <div class="total col-7">
+              <table class="table-invoice table-sm table-total">
+                <tbody>
+                  <tr>
+                    <td class="text-end">Sous-total :</td>
+                    <td class="text-end">{{ subtotal }} €</td>
+                  </tr>
+                  <tr>
+                    <td class="text-end">TVA ({{ tva }}%) :</td>
+                    <td class="text-end">
+                      {{ (subtotal * tva) / 100 | number : "1.2-2" }} €
+                    </td>
+                  </tr>
+                  <tr class="fw-bold border-top">
+                    <td class="text-end">Total TTC :</td>
+                    <td class="text-end fs-5">
+                      {{ total | number : "1.2-2" }} €
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-
-          <hr />
 
           <!-- Notes -->
-          <div class="small projet-modern">
-            <strong>Notes :</strong>
-            <div>TVA non applicable, art. 293 B du code général des impôts</div>
-            <div>{{ message }}</div>
-          </div>
+          <footer class="small projet-modern invoice-notes mt-auto text-center">
+            <hr class="my-3" />
+            <div class="bottom-0">TVA non applicable, art. 293 B du code général des impôts - SIRET : {{ provider.siret }}</div>
+          </footer>
         </div>
       </div>
     </div>

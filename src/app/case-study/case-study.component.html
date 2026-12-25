@@ -1,0 +1,72 @@
+<article class="page-wrap" *ngIf="study">
+  <a routerLink="/portfolio" class="back">Tous les projets</a>
+
+  <header class="cs-head">
+    <p class="kicker">Étude de cas</p>
+    <h1 class="cs-title">{{ study.titre }}</h1>
+    <p class="cs-lead">{{ study.accroche }}</p>
+
+    <dl class="meta">
+      <div><dt>Rôle</dt><dd>{{ study.role }}</dd></div>
+      <div><dt>Période</dt><dd>{{ study.periode }}</dd></div>
+      <div *ngFor="let group of study.stack">
+        <dt>{{ group.categorie }}</dt><dd>{{ group.items.join(', ') }}</dd>
+      </div>
+    </dl>
+
+    <p class="links" *ngIf="study.liens.length">
+      <a *ngFor="let l of study.liens" [href]="l.url" target="_blank" rel="noopener noreferrer" class="btn">{{ l.label }}</a>
+    </p>
+  </header>
+
+  <figure class="hero" *ngIf="images.length">
+    <img [src]="images[0]" [alt]="'Capture d\'écran de ' + study.titre" width="1200" height="675" fetchpriority="high">
+  </figure>
+
+  <section class="block">
+    <h2>Contexte</h2>
+    <p>{{ study.contexte }}</p>
+  </section>
+
+  <section class="block">
+    <h2>Objectifs</h2>
+    <ul><li *ngFor="let o of study.objectifs">{{ o }}</li></ul>
+  </section>
+
+  <section class="block">
+    <h2>Solution</h2>
+    <p>{{ study.solution }}</p>
+    <ul class="features"><li *ngFor="let f of study.fonctionnalites">{{ f }}</li></ul>
+  </section>
+
+  <section class="block" *ngIf="study.defis?.length">
+    <h2>Défis techniques</h2>
+    <div class="challenge" *ngFor="let d of study.defis">
+      <h3>{{ d.titre }}</h3>
+      <p>{{ d.texte }}</p>
+    </div>
+  </section>
+
+  <section class="gallery" *ngIf="images.length > 1" aria-label="Captures d'écran">
+    <img *ngFor="let src of images.slice(1)" [src]="src" [alt]="'Capture de ' + study.titre" loading="lazy" width="600" height="400">
+  </section>
+
+  <section class="block" *ngIf="study.resultats?.length">
+    <h2>Résultats</h2>
+    <ul><li *ngFor="let r of study.resultats">{{ r }}</li></ul>
+  </section>
+
+  <section class="cta">
+    <h2>Un projet similaire ?</h2>
+    <p>Parlons de votre besoin, je vous réponds avec un devis détaillé.</p>
+    <p class="links">
+      <a routerLink="/tarifs" class="btn btn-solid">Demander un devis</a>
+      <a routerLink="/contact" class="btn">Me contacter</a>
+    </p>
+  </section>
+
+  <nav class="pager" aria-label="Autres études de cas">
+    <a *ngIf="previous" [routerLink]="['/portfolio', previous.slug]" class="pager-prev"><span>Précédent</span>{{ previous.titre }}</a>
+    <a *ngIf="next" [routerLink]="['/portfolio', next.slug]" class="pager-next"><span>Suivant</span>{{ next.titre }}</a>
+  </nav>
+</article>

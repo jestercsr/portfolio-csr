@@ -1,19 +1,32 @@
 <div class="card-container">
-  <div class="card">
-    <div class="card-front">
-      <div class="photo">
-        <img [src]="photoUrl" alt="Photo pro">
+  <div 
+    class="card"
+    role="button"
+    tabindex="0"
+    [class.flipped]="flipped"
+    [attr.aria-pressed]="flipped"
+    (click)="toggleFlip()"
+    (keydown.enter)="toggleFlip()"
+    (keydown.space)="toggleFlip(); $event.preventDefault()"
+  >
+    <div class="face front">
+      <div class="id-row">
+        <img class="photo" [src]="photoUrl" alt="Photo de {{ name }}" />
+        <div>
+          <h3 class="name">{{ name }}</h3>
+          <p class="role">{{ title }}</p>
+        </div>
       </div>
-      <div class="info">
-        <h2>{{name}}</h2>
-        <p>{{title}}</p>
-        <p>{{email}}</p>
-        <div class="skills">
-        <span *ngFor="let skill of skills">{{ skill }}</span>
-      </div>
+ 
+      <div class="meta">
+        <p class="email">{{ email }}</p>
+        <ul class="skills">
+          <li *ngFor="let skill of skills">{{ skill }}</li>
+        </ul>
       </div>
     </div>
-    <div class="card-back">
+
+    <div class="face back" [attr.aria-hidden]="!flipped">
       <div class="qr-wrapper">
         <img [src]="qrCodeUrl" alt="QR code vers portfolio" class="qr-code">
         <img [src]="linktreeLogoUrl" alt="Logo Linktree" class="logo-overlay">
@@ -21,3 +34,8 @@
     </div>
   </div>
 </div>
+
+<p class="hint">
+  <span aria-hidden="true">↻</span>
+  {{ flipped ? "Revenir au recto" : "Retourner pour le QR code" }}
+</p>

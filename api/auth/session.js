@@ -68,6 +68,10 @@ export default async (req, res) => {
       return res.status(404).json({ error: 'Utilisateur non trouvé' });
     }
 
+    if (user.passwordChangedAt && decoded.iat < Math.floor(new Date(user.passwordChangedAt).getTime() / 1000)) {
+      return res.status(401).json({ error: 'Session expirée, reconnectez-vous' });
+    }
+
     res.status(200).json({
       success: true,
       session: {

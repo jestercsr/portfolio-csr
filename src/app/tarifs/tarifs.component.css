@@ -1,5 +1,7 @@
 .card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 .card li {
   display: flex;
@@ -13,19 +15,208 @@
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
-.price {
-  font-size: 15px;
+.included {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.included li {
+  border: 1px solid var(--line);
+  padding: 7px 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.included li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex: none;
 }
 
-.price span {
-  font-weight: bold;
-  font-size: 30px;
-  background: linear-gradient(90deg, #9b5cff, #ff8dcf);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* FORMULES */
+.section {
+  padding: 60px 32px;
+}
+.section-head {
+  margin-bottom: 38px;
+}
+.section-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+.section-head p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.98rem;
 }
 
-.tarif-info {
-  background: linear-gradient(90deg, #6f42c1, #0d6efd);
-  color: white;
+.formules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+}
+.formule {
+  padding: 36px 30px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.formule:first-child {
+  border-left: none;
+}
+.formule.highlight {
+  background: var(--bg-raised);
+}
+.formule h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.formule .fprice {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+.formule .fprice span {
+  color: var(--accent);
+  font-size: 1.6rem;
+  font-family: var(--font-display);
+  display: block;
+  margin-top: 4px;
+}
+.formule ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  flex: 1;
+}
+.formule li {
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.4;
+}
+.formule li:first-child {
+  border-top: none;
+}
+.formule li::before {
+  content: "→";
+  color: var(--accent);
+  flex: none;
+  font-family: var(--font-mono);
+}
+.formule .fdelais {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+/* TARIFICATION DETAILLEE */
+.tarif-row {
+  display: grid;
+  grid-template-columns: 1fr 140px 140px;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+.tarif-row:first-of-type {
+  border-top: none;
+}
+.tarif-row .t-type {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.tarif-row .t-price {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.small {
+  color: var(--line);
+}
+
+/* TICKET INFO BOX */
+.ticket-box {
+  border: 1px solid var(--line);
+  padding: 32px;
+  margin-top: 48px;
+}
+.ticket-box h5 {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 16px;
+}
+.ticket-box p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+.ticket-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .card {
+    padding: 1.5rem !important;
+  }
+  .price span {
+    font-size: 26px;
+  }
+  .tarif-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+@media (max-width: 576px) {
+  .price span {
+    font-size: 22px;
+  }
+  .tarif-info {
+    padding: 1.25rem !important;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+@media (max-width: 860px) {
+  .formules-grid {
+    grid-template-columns: 1fr;
+  }
+  .formule {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .formule:first-child {
+    border-top: none;
+  }
 }

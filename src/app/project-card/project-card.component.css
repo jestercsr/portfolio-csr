@@ -1,7 +1,9 @@
 :root {
-  --primary-gradient: linear-gradient(135deg, #0e0e98, #06b2e6);
   --card-bg: rgba(255, 255, 255, 0.05);
   --blur-bg: blur(12px);
+  --k-ink: var(--ink, #edebe6);
+  --k-muted: var(--muted, #93909b);
+  --k-accent: var(--accent, #024fcc);
 }
 
 /* --- Carte principale --- */
@@ -21,15 +23,12 @@
 /* --- Animation hover --- */
 .project-card:hover {
   transform: translateY(-6px) scale(1.02);
-  box-shadow: 0 10px 25px rgba(43, 0, 255, 0.399);
 }
 
 /* --- Header --- */
 .project-header h5 {
   font-size: 1.3rem;
-  background: linear-gradient(90deg, #0e0e98, #06b2e6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--accent);
   margin-bottom: 8px;
 }
 .project-desc {
@@ -43,6 +42,20 @@
   filter: brightness(1.1);
   transform: scale(1.05);
 }
+.btn-caseStudy {
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  background-color: transparent;
+  padding: 12px 20px;
+  border: 1px solid var(--k-line);
+  color: #024fcc;
+  border-radius: 2px;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.btn-caseStudy:hover {
+  text-decoration: underline;
+}
 
 /* --- Glow en fond --- */
 .project-card::before {
@@ -52,11 +65,6 @@
   left: -40%;
   width: 180%;
   height: 180%;
-  background: radial-gradient(
-    circle at center,
-    rgba(0, 81, 255, 0.2),
-    transparent 70%
-  );
   z-index: 0;
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -69,4 +77,22 @@
 .project-card * {
   position: relative;
   z-index: 1;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 400px) {
+  .project-card {
+    min-width: 100%;
+    max-width: 100%;
+  }
+  .project-header h5 {
+    font-size: 1.15rem;
+  }
+}
+ 
+@media (hover: none) {
+  /* Évite le scale au tap sur mobile/tactile — garde juste l'ombre */
+  .project-card:hover {
+    transform: none;
+  }
 }

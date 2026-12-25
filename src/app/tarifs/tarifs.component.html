@@ -1,65 +1,62 @@
 <div class="container py-5">
-  <div class="text-center mb-5">
-    <h1
-      class="gradient-text fw-bold mb-3 animate__animated animate__fadeInDown"
-    >
-      Tarifs & Formules
-    </h1>
-    <p class="projet-modern animate__animated animate__fadeInUp">
-      Découvrez mes offres et choisissez la formule adaptée à votre projet.
-    </p>
-    <p class="fade-up-delay about-modern">Inclus dans chaque formule :</p>
-    <ul class="list-inline small mb-5 about-modern">
-      <li class="list-inline-item mx-2"><ng-icon id="icon" name="bootstrapBriefcaseFill"></ng-icon> Facturation</li>
-      <li class="list-inline-item mx-2"><ng-icon id="icon" name="bootstrapRocketTakeoff"></ng-icon> Livraison tous les accès</li>
-      <li class="list-inline-item mx-2"><ng-icon id="icon" name="bootstrapStopwatch"></ng-icon> Engagement sur les délais</li>
-      <li class="list-inline-item mx-2">
-        <ng-icon id="icon" name="bootstrapFloppy2Fill"></ng-icon> Sauvegarde du site avant mise en ligne
-      </li>
-      <li class="list-inline-item mx-2">
-        <ng-icon id="icon" name="bootstrapFileEarmarkFill"></ng-icon> Mentions légales, politique de confidentialité
-      </li>
+  <div class="page-head mb-5">
+    <h1>Tarifs & Formules</h1>
+    <p class="projet-modern animate__animated animate__fadeInUp">Trois formules pensées pour des besoins différents, et une tarification détaillée pour tout ce qui sort du cadre. Chaque devis se génère en un clic.
+    <ul class="included">
+      <li>Facturation</li>
+      <li>Livraison des accès</li>
+      <li>Engagement sur les délais</li>
+      <li>Sauvegarde avant mise en ligne</li>
+      <li>Mentions légales incluses</li>
     </ul>
   </div>
 
   <!-- Section Formules -->
-  <div class="text-center mb-5">
-    <h2
-      class="gradient-text fw-bold mb-4 animate__animated animate__fadeInDown"
-    >
-      Les Formules
-    </h2>
-  </div>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2
+          class="mb-4 animate__animated animate__fadeInDown"
+        >
+          Les Formules
+        </h2>
+        <p>Un point de départ clair — le détail s'ajuste toujours à ton besoin réel.</p>
+      </div>
 
-  <div class="row g-4">
-    <!-- Formule 1 -->
-    <div class="col-md-4" *ngFor="let formule of formules; let i = index">
-      <div
-        class="card h-100 shadow border-0 rounded-4 p-4 animate__animated"
-        [ngClass]="getAnimation(i)"
-      >
-        <h3 class="fw-bold mb-3">{{ formule.titre }}</h3>
-        <h4 class="price">
-          À partir de <span>{{ formule.prix }}</span>
-        </h4>
-        <ul class="text-start list-unstyled small">
-          <li *ngFor="let item of formule.details"><ng-icon id="icon" name="bootstrapCheck2Circle" /> {{ item }}</li>
-        </ul>
-        <p class="small about-modern mt-3">{{ formule.delais }}</p>
+      <div class="formules-grid">
+        <div class="formule" *ngFor="let formule of formules; let i = index">
+          <div
+            class=" animate__animated {{ formule.highlight? 'highlight' : '' }}"
+            [ngClass]="getAnimation(i)"
+          >
+            <h3>{{ formule.titre }}</h3>
+            <h4 class="fprice">
+              À partir de <span>{{ formule.prix }} €</span>
+            </h4>
+            <ul class="text-start list-unstyled small">
+              <li *ngFor="let item of formule.details">{{ item }}</li>
+            </ul>
+            <div class="fdelais">{{ formule.delaisLabel }}</div>
+            <button class="btn primary" (click)="openFormuleModal(formule)">Obtenir un devis</button>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <hr class="my-5" />
 
   <!-- Section Tarification détaillée -->
-  <section id="tarifs" class="py-5 text-center">
-    <div class="container">
-      <h2
-        class="gradient-text fw-bold mb-5 animate__animated animate__fadeInDown"
-      >
-        Tarification
-      </h2>
+  <section id="tarifs" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2
+          class="animate__animated animate__fadeInDown"
+        >
+          Tarification
+        </h2>
+        <p>Pour les prestations à la carte, en dehors des formules.</p>
+      </div>
 
       <div
         class="row g-4 justify-content-center animate__animated animate__fadeInUp"
@@ -69,32 +66,32 @@
             class="pricing-card shadow-lg border-0 rounded-4 p-4 h-100 d-flex flex-column justify-content-between"
           >
             <div>
-              <h4 class="fw-bold mb-3">{{ item.type }}</h4>
-              <p class="fs-4 fw-bold mb-3 gradient-text" *ngIf="item.prix">
-                {{ item.detail }}
+              <h4 class="t-type">{{ item.type }}</h4>
+              <p class="t-price" *ngIf="item.prix">
+                <ng-container [ngSwitch]="item.unit">
+                  <span *ngSwitchCase="'jour'" class="fs-6 fw-normal">{{ item.prix }} €/ jour</span>
+                  <span *ngSwitchCase="'flat'" class="fs-6 fw-normal">{{ item.prix }} €</span>
+                  <span *ngSwitchCase="'range'" class="fs-6 fw-normal">{{ item.rangeMin }} – {{ item.rangeMax }} €</span>
+                  <span *ngSwitchCase="'custom'" class="fs-6 fw-normal">à partir de {{ item.prix }} €</span>
+                </ng-container>
               </p>
             </div>
-            <button class="btn btn-tarif rounded-pill px-4" (click)="openInvoiceModal(item)">
+            <button class="btn-tarif" (click)="openInvoiceModal(item)">
               Obtenir un devis
             </button>
           </div>
         </div>
       </div>
 
-      <div
-        class="tarif-info mt-5 p-4 rounded-4 animate__animated animate__fadeInUp"
-      >
-        <h5 class="fw-bold mb-3">Explicatif du système de tickets</h5>
-        <p class="mb-2">
-          Chaque ticket = 1 intervention (max 2h). Au-delà, un devis est
-          proposé.
-        </p>
-        <p class="mb-2">Validité : 12 mois.</p>
-        <p class="mb-0">
-          <strong>Exemples :</strong> modifier un texte/image, ajouter une page,
-          corriger un bug, intégrer un bouton, mise à jour technique, etc.
-        </p>
+      <div class="ticket-box animate__animated animate__fadeInUp">
+        <h5>Système de tickets</h5>
+        <p>Chaque ticket = 1 intervention (max 2h). Au-delà, un devis est proposé.</p>
+        <p>Validité : 12 mois.</p>
+        <p><strong>Exemples :</strong> modifier un texte/image, ajouter une page, corriger un bug, intégrer un bouton, mise à jour technique, etc.</p>
+        <p>Si vous avez d'autres questions, vous pouvez consulter notre <a href="/faq" class="btn primary">FAQ ici</a></p>
       </div>
     </div>
   </section>
+
+  <app-process />
 </div>
