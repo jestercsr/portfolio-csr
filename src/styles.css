@@ -196,6 +196,9 @@ body.light-theme .btn-close {
   opacity: 0.8;
   transition: 0.3s;
 }
+body.light-theme .cookie {
+  background: white;
+}
 /* -----------------------------------1- Home -1----------------------------------- */
 body.light-theme .hero {
   color: #1a1a1a;
@@ -353,6 +356,9 @@ body.dark-theme .btn-outline-modern {
       color: black;
     }
   }
+}
+body.dark-theme .cookie {
+  background: black;
 }
 /* -----------------------------------2- Home -2----------------------------------- */
 body.dark-theme .about-grid {

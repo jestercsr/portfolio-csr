@@ -48,30 +48,31 @@
             <div class="vsc-explorer-title">Explorateur</div>
             <ng-template #recursiveTree let-nodes let-level="level">
               <ng-container *ngFor="let node of nodes">
-                <div
-                  *ngIf="node.type === 'folder'"
-                  class="vsc-row folder"
-                  [style.paddingLeft.px]="level * 14"
-                >
-                  <div
-                    class="folder-label"
+                <ng-container *ngIf="node.type === 'folder'">
+                  <button
+                    type="button"
+                    class="vsc-row folder"
+                    role="treeitem"
+                    [attr.aria-expanded]="node.expanded"
+                    [style.paddingLeft.px]="level * 12 + 8"
                     (click)="toggleFolder(node)"
                   >
-                    <span class="iconify" [attr.data-icon]="node.expanded ? 'mdi:chevron-down' : 'mdi:chevron-right'" data-inline="false" style="color:#888;"></span>
-                    <!-- icône dossier -->
-                    <span class="iconify" [attr.data-icon]="getFileIcon(node.name, node.type === 'folder').icon" data-inline="false"></span>
+                    <span class="iconify" [attr.data-icon]="node.expanded ? 'mdi:chevron-down' : 'mdi:chevron-right'" data-inline="false"></span>
+                    <span class="iconify" [attr.data-icon]="getFileIcon(node.name, true).icon" data-inline="false"></span>
                     <span class="vsc-row-label">{{ node.name }}</span>
-                  </div>
-
-                  <div *ngIf="node.expanded">
+                  </button>
+                  <ng-container *ngIf="node.expanded">
                     <ng-container
                       *ngTemplateOutlet="recursiveTree; context: { $implicit: node.children, level: level + 1 }"
                     ></ng-container>
-                  </div>
-                </div>
-                <div
+                  </ng-container>
+                </ng-container>
+
+                <button
                   *ngIf="node.type === 'file'"
+                  type="button"
                   class="vsc-row file"
+                  role="treeitem"
                   [class.active]="node === selectedFile"
                   [attr.aria-selected]="node === selectedFile"
                   [style.paddingLeft.px]="level * 12 + 26"
@@ -79,7 +80,7 @@
                 >
                   <span class="iconify" [attr.data-icon]="getFileIcon(node.name).icon" data-inline="false"></span>
                   <span class="vsc-row-label">{{ node.name }}</span>
-                </div>
+                </button>
               </ng-container>
             </ng-template>
 
