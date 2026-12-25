@@ -13,7 +13,6 @@
   --vsc-font: 'Cascadia Code', 'Cascadia Mono', Consolas, 'JetBrains Mono', ui-monospace, Menlo, monospace;
   --vsc-ui: -apple-system, 'Segoe UI', system-ui, sans-serif;
 
-  display: flex;
   flex-direction: column;
   min-height: 0;
   background: var(--vsc-editor);
@@ -167,7 +166,6 @@
 .vsc-line:hover,
 .vsc-line.active { background: var(--vsc-line-hl); }
 
-/* Le numéro reste visible quand on fait défiler horizontalement */
 .vsc-ln {
   position: sticky;
   left: 0;
