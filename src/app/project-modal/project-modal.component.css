@@ -194,7 +194,7 @@
 
 @media (max-width: 992px) {
   .code-panel {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns:60px minmax(0, 1fr);
     grid-template-rows: minmax(110px, 30%) minmax(0, 1fr);
   }
   .vsc-explorer {
